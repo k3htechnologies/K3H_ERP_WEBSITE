@@ -1,21 +1,40 @@
 export interface ChannelPartnerRegistrationRequest {
-  ChannelPartnerId: string;
-  Uniquekey: string;
   Name: string;
-  EmailId?: string;
-  MobileNumberCountryCode: string;
-  MobileNumber: string;
-  CompanyName: string;
-  FirmsType: string;
-  Designation: string;
-  Type: string;
-  RERANumber: string;
-  Speciality: string;
-  OfficeAddress?: string;
-  CountryMasterId?: string;
-  DistrictMasterId?: string;
-  StateMasterId?: string;
-  CityMasterId?: string;
-  VillageMasterId?: string;
   IsTermsAccepted?: boolean;
+
+  // New Updated Fields:-
+  ChannelPartnerId: string | null;
+  Uniquekey: string;
+  DateOfBirth: string | null;
+  WebsiteURL: string | '';
+  CompanyName: string | '';
+  FirmsType: string | '';
+  Designation: string | '';
+  Type: string | '';
+  CompanyType: string | '';
+  MobileNumberCountryCode: string | '';
+  MobileNumber: string | '';
+  AlternativeMobileNumber: string | null;
+  EmailId: string | '';
+  AadharCardNumber: string;
+  PanNumber: string | '';
+  PanCardURL: File | null;
+  AadharCardURL: File | null;
+  GSTNumber: string | '';
+  GSTCertificateURL: File | null;
+  RERANumber: string | '';
+  IsRERANumber: string | null;
+  Speciality: string | null;
+  OfficeAddress: string | '';
+  CountryMasterId?: number | 0;
+  DistrictMasterId?: number | 0;
+  StateMasterId?: number | 0;
+  CityMasterId?: number | 0;
+  VillageMasterId?: number | 0;
+  PrimaryProjectPortfolioId: number | null;
+  SecondaryProjectPortfolioId: string | null;
+  AOPFromDate: string | null;
+  AOPToDate: string | null;
+  AOPDocumentURL: File | null;
+  OTP: string
 }

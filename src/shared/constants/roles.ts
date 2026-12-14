@@ -3,6 +3,8 @@ export const Role = {
   VENDOR: "VENDOR",
   CUSTOMER: "CUSTOMER",
   CP: "CP",
+  REDEVELOPMENT_LAND: "REDEVELOPMENT_LAND",
+  REDEVELOPMENT_MAIN: "REDEVELOPMENT_MAIN"
 } as const;
 
 export type RoleKeys = keyof typeof Role;

@@ -18,6 +18,9 @@ import Disclaimer from '@/features/disclaimer/page';
 import TermsAndCondition from '@/features/terms-and-condition/page';
 import PrivacyPolicy from '@/features/privacy-policy/page';
 import ChannelPartnerRegistrationPage from '@/features/register/channelPartner/pages/ChannelPartnerRegistrationPage';
+import RedevelopmentRegistrationPage from '@/features/register/redevelopment/pages/RedevelopmentRegistrationPage';
+import RedevelopmentLandPage from '@/features/register/redevelopmentLand/pages/RedevelopmentLandPage';
+import VendorRegistrationPage from '@/features/register/vendor/pages/VendorRegistrationPage';
 
 const MainRouter: React.FC = () => {
   return (
@@ -48,6 +51,9 @@ const MainRouter: React.FC = () => {
         <Route path={ROUTES.LOGIN} element={<LoginPage />} />
 
         <Route path={ROUTES.REGISTER_CHANNEL_PARTNER} element={<ChannelPartnerRegistrationPage />} />
+        <Route path={ROUTES.REGISTER_REDEVELOPMENT_MAIN} element={<RedevelopmentRegistrationPage />} />
+        <Route path={ROUTES.REGISTER_REDEVELOPMENT_LAND} element={<RedevelopmentLandPage />} />
+        <Route path={ROUTES.REGISTER_VENDOR_MANAGEMENT} element={<VendorRegistrationPage />} />
       </Route>
       <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
 

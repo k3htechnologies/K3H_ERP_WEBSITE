@@ -7,16 +7,17 @@ import { ToastContainer } from "@/shared/components/Toast";
 import BusinessInformationStep from "../components/BusinessInformationStep/BusinessInformationStep";
 import ProgressBar from "../../shared/components/ProgressBar/ProgressBar";
 import ProfessionalInformationStep from "../components/ProfessionalInformationStep/ProfessionalInformationStep";
+import FinalInformationStep from "../components/FinalInformationStep/FinalInformationStep";
 import { Role } from "@/shared/constants";
 import useToast from "@/app/provider/ToastProvider/ToastProvider";
 
 type StepHeading = {
   heading: string;
   subHeading: string;
-  
+
 };
 
-export const STEP_HEADINGS: Record<CurrentStep, StepHeading> = {
+const STEP_HEADINGS: Record<CurrentStep, StepHeading> = {
   BASIC: {
     heading: "Become a Channel Partner",
     subHeading:
@@ -31,6 +32,11 @@ export const STEP_HEADINGS: Record<CurrentStep, StepHeading> = {
     subHeading:
       "Configure your partner profile to receive tailored project updates and commission structures.",
   },
+  FINAL: {
+    heading: "Final Details",
+    subHeading:
+      "Upload your KYC and AOP documents to complete your registration.",
+  },
 };
 
 const ChannelPartnerRegistrationPage = () => {
@@ -39,7 +45,10 @@ const ChannelPartnerRegistrationPage = () => {
     form,
     continueFromBasicInformation,
     backFromBusinessInformation,
+    backFromProfessionalInformation,
+    backFromFinalInformation,
     continueWithBusinessInformation,
+    continueWithProfessionalInformation,
     register,
     isSubmitting,
   } = useChannelPartnerRegistration();
@@ -65,11 +74,11 @@ const ChannelPartnerRegistrationPage = () => {
         <div className="relative z-10">
           <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-8">
             <div
-              className={`w-full ${step.current === "PROFESSIONAL" ? "max-w-200" : "max-w-150"} rounded-[30px] border border-white/30 bg-white/70 p-8 shadow-2xl backdrop-blur-xl`}
+              className={`w-full ${step.current === "PROFESSIONAL" || step.current === "FINAL" ? "max-w-200" : "max-w-150"} rounded-[30px] border border-white/30 bg-white/70 p-8 shadow-2xl backdrop-blur-xl`}
             >
               {/* Logo */}
               <img
-                src="/Hrishabraj-logo.png"
+                src="/Hrishabraj-logo-dark.svg"
                 alt="Logo"
                 className="mb-4 h-10 object-contain"
               />
@@ -80,7 +89,7 @@ const ChannelPartnerRegistrationPage = () => {
                 {STEP_HEADINGS[step.current].subHeading}
               </p>
               {/* Progress */}
-              <ProgressBar currentStep={step.currentStepCount} totalSteps={3} />
+              <ProgressBar currentStep={step.currentStepCount} totalSteps={4} />
               {step.current === "BASIC" && (
                 <RegistrationBasicInfoStep
                   values={form.values}
@@ -102,7 +111,16 @@ const ChannelPartnerRegistrationPage = () => {
               {step.current === "PROFESSIONAL" && (
                 <ProfessionalInformationStep
                   formData={form}
-                  goToBusinessInformation={() => {}}
+                  goToBusinessInformation={backFromProfessionalInformation}
+                  continueWithProfessionalInformation={
+                    continueWithProfessionalInformation
+                  }
+                />
+              )}
+              {step.current === "FINAL" && (
+                <FinalInformationStep
+                  formData={form}
+                  goToProfessionalInformation={backFromFinalInformation}
                   submitRegistration={register}
                   isSubmitting={isSubmitting}
                 />

@@ -7,7 +7,7 @@ export interface LocationsRequest {
 export interface LocationBasedProjectsRequest {
   pageSize?: number;
   pageNumber?: number;
-  LocationId: number;
+  LocationId?: number;
 }
 
 export interface SubmitEnquiryRequest {

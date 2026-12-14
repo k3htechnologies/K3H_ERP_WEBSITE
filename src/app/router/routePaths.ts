@@ -16,5 +16,8 @@ export const ROUTES = {
   DISCLAIMER: 'disclaimer',
   APPLICATION_FORM: 'application-form',
   PROJECT: 'project/:projectName',
-  REGISTER_CHANNEL_PARTNER: 'register/channel-partner'
+  REGISTER_CHANNEL_PARTNER: 'register/channel-partner',
+  REGISTER_REDEVELOPMENT_MAIN: 'register/redevelopment-main',
+  REGISTER_REDEVELOPMENT_LAND: 'register/redevelopment-land',
+  REGISTER_VENDOR_MANAGEMENT: 'register/vendor-management'
 };

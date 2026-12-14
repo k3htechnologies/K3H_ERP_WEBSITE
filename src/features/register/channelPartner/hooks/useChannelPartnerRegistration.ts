@@ -3,29 +3,77 @@ import type { ChannelPartnerRegistrationRequest } from "../api/register.request"
 import { Role } from "@/shared/constants";
 import { ChannelPartnerRegisterService } from "../service/register.service";
 import { createFormData } from "@/shared/utils/createFormData";
+import { toYYYYMMDD } from "@/shared/utils/formatDate";
 import { useNavigate } from "react-router-dom";
 import useToast from "@/app/provider/ToastProvider/ToastProvider";
 
-const initialState = {
+
+const initialState: ChannelPartnerRegistrationRequest = {
+  // Basic Info
   ChannelPartnerId: "0",
   Uniquekey: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
   Name: "",
-  MobileNumberCountryCode: "+91",
-  MobileNumber: "",
+  IsTermsAccepted: false,
+
+  // Personal & Company Details
+  DateOfBirth: null,
+  WebsiteURL: "",
   CompanyName: "",
   FirmsType: "",
   Designation: "",
   Type: "",
+  CompanyType: "",
+
+  // Contact Details
+  MobileNumberCountryCode: "+91",
+  MobileNumber: "",
+  AlternativeMobileNumber: null,
+  EmailId: "",
+
+  // KYC Details
+  AadharCardNumber: "",
+  PanNumber: "",
+  PanCardURL: null,
+  AadharCardURL: null,
+
+  // GST Details
+  GSTNumber: "",
+  GSTCertificateURL: null,
+
+  // RERA Details
   RERANumber: "",
-  Speciality: "",
-  IsTermsAccepted: false,
+  IsRERANumber: null,
+
+  // Professional Details
+  Speciality: null,
+  OfficeAddress: '',
+
+  // Address Master IDs
+  CountryMasterId: 0,
+  DistrictMasterId: 0,
+  StateMasterId: 0,
+  CityMasterId: 0,
+  VillageMasterId: 0,
+
+  // Project Portfolio
+  PrimaryProjectPortfolioId: null,
+  SecondaryProjectPortfolioId: null,
+
+  // AOP Details
+  AOPFromDate: null,
+  AOPToDate: null,
+  AOPDocumentURL: null,
+
+  // OTP
+  OTP: "",
 };
+
 
 type FormErrors = Partial<
   Record<keyof ChannelPartnerRegistrationRequest, string>
 >;
 
-export type CurrentStep = "BASIC" | "BUSINESS" | "PROFESSIONAL";
+export type CurrentStep = "BASIC" | "BUSINESS" | "PROFESSIONAL" | "FINAL";
 
 export const useChannelPartnerRegistration = () => {
   const { showError, showSuccess } = useToast();
@@ -50,7 +98,7 @@ export const useChannelPartnerRegistration = () => {
   const [currentStep, setCurrentStep] = useState<CurrentStep>("BASIC");
   const [currentStepCount, setCurrentStepCount] = useState(1);
   const isFirstStep = currentStep === "BASIC";
-  const isLastStep = currentStep === "PROFESSIONAL";
+  const isLastStep = currentStep === "FINAL";
   //#endregion
 
   //#region VALIDATORS
@@ -62,9 +110,9 @@ export const useChannelPartnerRegistration = () => {
     if (!formState.CompanyName.trim()) {
       validationErrors.CompanyName = "Company / Firm Name is required.";
     }
-    if (!formState.FirmsType) {
-      validationErrors.FirmsType = "Please select a firm type.";
-    }
+    // if (!formState.FirmsType) {
+    //   validationErrors.FirmsType = "Please select a firm type.";
+    // }
     if (!formState.Type) {
       validationErrors.Type = "Please select a type.";
     }
@@ -79,46 +127,70 @@ export const useChannelPartnerRegistration = () => {
     setCurrentStep("PROFESSIONAL");
     setCurrentStepCount(3);
   };
-  //#endregion
 
-  //#region REGISTER
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const register = async () => {
+  const continueWithProfessionalInformation = () => {
     const validationErrors: FormErrors = {};
     if (!formState.Designation.trim()) {
       validationErrors.Designation = "Please select a designation.";
     }
-    if (!formState.Speciality.trim()) {
+    if (!formState.Speciality?.trim()) {
       validationErrors.Speciality = "Please select a speciality.";
-    }
-    // Assuming you add this field to your form state
-    if (!formState.IsTermsAccepted) {
-      validationErrors.IsTermsAccepted =
-        "Please accept the Terms of Association and Privacy Policy.";
     }
     setErrors((prev) => ({
       ...prev,
       ...validationErrors,
     }));
-
     const flag = Object.keys(validationErrors).length === 0;
     if (!flag) {
       return;
     }
+    setCurrentStep("FINAL");
+    setCurrentStepCount(4);
+  };
+  //#endregion
+
+  //#region REGISTER
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const register = async () => {
     try {
       setIsSubmitting(true);
       const formData = createFormData({
         ChannelPartnerId: formState.ChannelPartnerId,
         Uniquekey: formState.Uniquekey,
         Name: formState.Name,
-        MobileNumberCountryCode: formState.MobileNumberCountryCode,
-        MobileNumber: formState.MobileNumber,
-        RERANumber: formState.RERANumber,
+        IsTermsAccepted: formState.IsTermsAccepted,
+        DateOfBirth: toYYYYMMDD(formState.DateOfBirth),
+        WebsiteURL: formState.WebsiteURL,
         CompanyName: formState.CompanyName,
         FirmsType: formState.FirmsType,
-        Type: formState.Type,
         Designation: formState.Designation,
+        Type: formState.Type,
+        CompanyType: formState.CompanyType,
+        MobileNumberCountryCode: formState.MobileNumberCountryCode,
+        MobileNumber: formState.MobileNumber,
+        AlternativeMobileNumber: formState.AlternativeMobileNumber,
+        EmailId: formState.EmailId,
+        AadharCardNumber: formState.AadharCardNumber,
+        PanNumber: formState.PanNumber,
+        PanCardURL: formState.PanCardURL,
+        AadharCardURL: formState.AadharCardURL,
+        GSTNumber: formState.GSTNumber,
+        GSTCertificateURL: formState.GSTCertificateURL,
+        RERANumber: formState.RERANumber,
+        IsRERANumber: formState.IsRERANumber,
         Speciality: formState.Speciality,
+        OfficeAddress: formState.OfficeAddress,
+        CountryMasterId: formState.CountryMasterId,
+        DistrictMasterId: formState.DistrictMasterId,
+        StateMasterId: formState.StateMasterId,
+        CityMasterId: formState.CityMasterId,
+        VillageMasterId: formState.VillageMasterId,
+        PrimaryProjectPortfolioId: formState.PrimaryProjectPortfolioId,
+        SecondaryProjectPortfolioId: formState.SecondaryProjectPortfolioId,
+        AOPFromDate: toYYYYMMDD(formState.AOPFromDate),
+        AOPToDate: toYYYYMMDD(formState.AOPToDate),
+        AOPDocumentURL: formState.AOPDocumentURL,
+        OTP: formState.OTP,
       });
       const response =
         await ChannelPartnerRegisterService.apiCallChannelPartnerRegistration(
@@ -132,7 +204,7 @@ export const useChannelPartnerRegistration = () => {
         );
         navigate(`/login?role=${Role.CP}`);
       }
-    } catch (error) {
+    } catch {
       showError("Some error occured");
     } finally {
       setIsSubmitting(false);
@@ -162,8 +234,18 @@ export const useChannelPartnerRegistration = () => {
       setCurrentStep("BASIC");
       setCurrentStepCount(1);
     },
+    backFromProfessionalInformation: () => {
+      setCurrentStep("BUSINESS");
+      setCurrentStepCount(2);
+    },
+    backFromFinalInformation: () => {
+      setCurrentStep("PROFESSIONAL");
+      setCurrentStepCount(3);
+    },
     continueWithBusinessInformation,
+    continueWithProfessionalInformation,
     register,
     isSubmitting,
   };
 };
+

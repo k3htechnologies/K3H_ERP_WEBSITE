@@ -1,0 +1,48 @@
+export interface RedevelopmentMainRequest {
+    // Basic Info   
+
+    UniqueKey: string;
+    Name: string;
+    MobileNumberCountryCode: string;
+    MobileNumber: string;
+    ProjectRedevelopmentId: number | 0;
+    Uniquekey: string | null;
+    BuildingName: string;
+    BuildingAddress: string | null;
+    CountryMasterId: number | 0;
+    StateMasterId: number | 0;
+    DistrictMasterId: number | 0;
+    CityMasterId: number | 0;
+    PinCode: string | null;
+    PlotNumberCtsnumberSurveyNumberSubdivisionNumber: string | null;
+    WardNumberZone: string | null;
+    TotalPlotAreaSqM: string | "";
+    YearOfOriginalConstruction: string;
+    ExistingBuildingType: string | null;
+    NumberOfExistingFloors: number | 0;
+    TotalNumberExistingFlatsUnits: number | 0;
+    IdentificationLocation: string | null;
+    LatitudeLongitude: string | null;
+    ContactPersonName: string | null;
+    ContactPersonMobile: string | null;
+    ContactPersonEmail: string | null;
+    PercentageMemberInFavor: number | 0;
+    TypeOfLandTenure: string | null;
+    PlotShape: string | null;
+    Frontage: string | null;
+    PlotDepth: number | 0;
+    RoadWidth: string | null;
+    NumberOfExistingBuildingsWings: number | 0;
+    NumberOfFloorsPerWing: number | 0;
+    TotalBuildUpArea: number | 0;
+    TotalCarpetArea: number | 0;
+    TotalCommonArea: number | 0;
+    IsLiftAvailable: boolean;
+    IsFireSafetyProvisionPresent: boolean;
+    IsPlotUnderLitigationStay: boolean;
+    ConstructionType: string;
+    Remarks: string | null;
+    // PhotoUrl: File | null;
+    Photo: File | null;
+    IsConveyanceDeed: boolean;
+}
