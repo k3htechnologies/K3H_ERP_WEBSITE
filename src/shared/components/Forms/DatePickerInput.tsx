@@ -11,13 +11,20 @@ function formatTypedDate(raw: string): string {
   return `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
 }
 
+function toLocalISO(date: Date): string {
+  const yyyy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
 function resolveBoundDate(
   bound: string | Date | undefined,
   fallbackYear?: number,
   isEnd?: boolean,
 ): string | undefined {
   if (bound instanceof Date) {
-    return bound.toISOString().slice(0, 10);
+    return toLocalISO(bound);
   }
   if (typeof bound === "string" && bound.trim()) {
     return toYYYYMMDD(bound) ?? undefined;
@@ -39,6 +46,7 @@ export function DatePickerInput({
   maxYear,
   disabled,
   minDate,
+  maxDate,
   helperText,
   isDisplayCurrentDate,
   name,
@@ -70,7 +78,7 @@ export function DatePickerInput({
     nativeValue && /^\d{4}-\d{2}-\d{2}$/.test(nativeValue) ? nativeValue : "";
 
   const minBound = resolveBoundDate(minDate, minYear, false);
-  const maxBound = resolveBoundDate(undefined, maxYear, true);
+  const maxBound = resolveBoundDate(maxDate, maxYear, true);
 
   const openNativePicker = () => {
     if (disabled || !nativeInputRef.current) return;
@@ -135,7 +143,7 @@ export function DatePickerInput({
           const val = e.target.value;
           onChange(val ? toDDMMYYYY(val) : null);
         }}
-        className="pointer-events-none absolute right-0 bottom-0 h-0 w-0 opacity-0"
+        className="pointer-events-none absolute bottom-0 left-1/2 -ml-[125px] h-0 w-0 opacity-0"
       />
     </div>
   );

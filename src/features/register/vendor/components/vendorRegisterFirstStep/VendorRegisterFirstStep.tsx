@@ -60,6 +60,19 @@ export default function VendorRegisterFirstStep({
                 <div>
                     <div className="md:col-span-2">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
+
+                            <Input
+                                label="Vendor Name"
+                                readOnly
+                                name="Name"
+                                placeholder="Enter Vendor Full Name"
+                                value={formData.values.Name}
+                                onChange={(e: any) =>
+                                    formData.handleFieldChange("Name", e.target.value)
+                                }
+                                error={formData.errors.Name}
+                            />
+
                             <FilterDropdown
                                 label="Vendor Type"
                                 name="vendorType"
@@ -79,18 +92,6 @@ export default function VendorRegisterFirstStep({
                                 mandatory={true}
                                 error={formData.errors.VendorType}
                             />
-
-                            <Input
-                                label="Vendor Name"
-                                name="vendorName"
-                                placeholder="Enter Vendor Full Name"
-                                value={formData.values.VendorName}
-                                onChange={(e: any) =>
-                                    formData.handleFieldChange("VendorName", e.target.value)
-                                }
-                                error={formData.errors.VendorName}
-                            />
-
 
 
                         </div>

@@ -47,36 +47,36 @@ export interface ButtonProps extends Omit<
   "size" | "color"
 > {
   variant?:
-    | "solid"
-    | "outline"
-    | "ghost"
-    | "link"
-    | "dark"
-    | "transparent_border"
-    | "light"
-    | "transparent_border_background";
+  | "solid"
+  | "outline"
+  | "ghost"
+  | "link"
+  | "dark"
+  | "transparent_border"
+  | "light"
+  | "transparent_border_background";
   colorMode?: string;
   size?: "xs" | "sm" | "md" | "lg" | "mxs" | "xss";
   color?:
-    | "primary"
-    | "secondary"
-    | "success"
-    | "error"
-    | "warning"
-    | "info"
-    | "gray"
-    | "green"
-    | "purple"
-    | "blue"
-    | "indigo"
-    | "orange"
-    | "red"
-    | "pink"
-    | "teal"
-    | "lime"
-    | "black"
-    | "transparent"
-    | "cancel";
+  | "primary"
+  | "secondary"
+  | "success"
+  | "error"
+  | "warning"
+  | "info"
+  | "gray"
+  | "green"
+  | "purple"
+  | "blue"
+  | "indigo"
+  | "orange"
+  | "red"
+  | "pink"
+  | "teal"
+  | "lime"
+  | "black"
+  | "transparent"
+  | "cancel";
   disabled?: boolean;
   loading?: boolean;
   fullWidth?: boolean;
@@ -127,6 +127,7 @@ export interface DatePickerProps extends Omit<
   maxYear?: number;
   disabled?: boolean;
   minDate?: string | Date;
+  maxDate?: string | Date;
   helperText?: string;
   isDisplayCurrentDate?: boolean;
 }

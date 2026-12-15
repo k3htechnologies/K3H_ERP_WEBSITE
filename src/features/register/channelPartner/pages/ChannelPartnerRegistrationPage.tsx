@@ -74,7 +74,7 @@ const ChannelPartnerRegistrationPage = () => {
         <div className="relative z-10">
           <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-8">
             <div
-              className={`w-full ${step.current === "PROFESSIONAL" || step.current === "FINAL" ? "max-w-200" : "max-w-150"} rounded-[30px] border border-white/30 bg-white/70 p-8 shadow-2xl backdrop-blur-xl`}
+              className={`w-full ${step.current === "PROFESSIONAL" || step.current === "FINAL" ? "max-w-200" : "max-w-150"} h-[700px] rounded-[30px] border border-white/30 bg-white/70 p-8 shadow-2xl backdrop-blur-xl flex flex-col`}
             >
               {/* Logo */}
               <img

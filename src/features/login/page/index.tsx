@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import Container from '@/shared/components/Container/Container';
 import Reveal from '@/shared/components/Reveal/Reveal';
 import InputField from '@/shared/components/InputField/InputField';
+import { useNavigate } from 'react-router-dom';
 
 import { PORTALS } from '@/features/login/constants/login.constant';
 import type { Portal } from '@/features/login/types/login.type';
@@ -17,6 +18,8 @@ const LoginPage = () => {
   const [otpSent, setOtpSent] = useState(false);
   const [isSendingOtp, setIsSendingOtp] = useState(false);
   const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
+
+  const navigate = useNavigate();
 
   const handlePortalChange = (portal: Portal) => {
     setActivePortal(portal);
@@ -125,11 +128,10 @@ const LoginPage = () => {
                       key={portal.id}
                       onClick={() => handlePortalChange(portal)}
                       className={` w-full border p-5 text-left transition-all duration-300
-                          ${
-                            active
-                              ? 'border-primary bg-primary text-white'
-                              : 'border-black/10 bg-white hover:border-primary'
-                          }
+                          ${active
+                          ? 'border-primary bg-primary text-white'
+                          : 'border-black/10 bg-white hover:border-primary'
+                        }
                         `}
                     >
                       <p className="text-[10px] font-semibold uppercase tracking-[0.18em] font-heading">
@@ -285,17 +287,36 @@ const LoginPage = () => {
                         </div>
                       </>
                     )
-                  ) : (
-                    <div className="mt-10">
-                      <button
-                        disabled
-                        className=" inline-flex h-14 items-center justify-center gap-2 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.18em] text-white cursor-none text-montserrat"
-                      >
-                        Coming soon
-                        <ArrowRight size={18} />
-                      </button>
-                    </div>
-                  )}
+                  ) :
+                    (
+                      <div className="mt-10">
+                        {activePortal.id === 'vendor' || activePortal.id === 'partner' ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const targetUrl =
+                                activePortal.id === 'vendor'
+                                  ? '/register/vendor-management'
+                                  : '/register/channel-partner';
+
+                              navigate(targetUrl);
+                            }}
+                            className="inline-flex h-14 items-center justify-center gap-2 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.18em] text-white text-montserrat cursor-pointer"
+                          >
+                            Register
+                            <ArrowRight size={18} />
+                          </button>
+                        ) : (
+                          <button
+                            disabled
+                            className="inline-flex h-14 items-center justify-center gap-2 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.18em] text-white cursor-none text-montserrat"
+                          >
+                            Coming soon
+                            <ArrowRight size={18} />
+                          </button>
+                        )}
+                      </div>
+                    )}
                 </motion.div>
               </AnimatePresence>
             </div>

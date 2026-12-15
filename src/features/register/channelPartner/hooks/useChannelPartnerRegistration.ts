@@ -22,7 +22,7 @@ const initialState: ChannelPartnerRegistrationRequest = {
   FirmsType: "",
   Designation: "",
   Type: "",
-  CompanyType: "",
+  CompanyType: "New Company",
 
   // Contact Details
   MobileNumberCountryCode: "+91",
@@ -104,15 +104,23 @@ export const useChannelPartnerRegistration = () => {
   //#region VALIDATORS
   const continueWithBusinessInformation = () => {
     const validationErrors: FormErrors = {};
+
+    if (!formState.Name.trim()) {
+      validationErrors.Name = "Full Name is required.";
+    }
+    if (!formState.MobileNumber) {
+      validationErrors.MobileNumber = "Mobile Number is required.";
+    }
+
     if (!formState.RERANumber.trim()) {
       validationErrors.RERANumber = "RERA Registration Number is required.";
     }
     if (!formState.CompanyName.trim()) {
       validationErrors.CompanyName = "Company / Firm Name is required.";
     }
-    // if (!formState.FirmsType) {
-    //   validationErrors.FirmsType = "Please select a firm type.";
-    // }
+    if (!formState.FirmsType) {
+      validationErrors.FirmsType = "Please select a firm type.";
+    }
     if (!formState.Type) {
       validationErrors.Type = "Please select a type.";
     }

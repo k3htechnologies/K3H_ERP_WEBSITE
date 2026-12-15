@@ -99,7 +99,7 @@ export default function FinalInformationStep({
 
     return (
         <>
-            <div className="mt-8 flex max-h-[70vh] flex-col">
+            <div className="mt-8 flex min-h-0 flex-1 flex-col">
                 <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto pr-2 thin-scroll">
                     <div className="">
                         <label className="mb-3 block text-xs font-semibold  tracking-wider text-slate-500">
@@ -117,8 +117,7 @@ export default function FinalInformationStep({
                                         e.target.value.toUpperCase().slice(0, 10)
                                     )
                                 }
-                                required
-                                error={formData.errors.PanNumber}
+
                             />
 
                             <div className="mt-5">
@@ -133,8 +132,7 @@ export default function FinalInformationStep({
                                             e.target.value.toUpperCase().slice(0, 15)
                                         )
                                     }
-                                    required
-                                    error={formData.errors.GSTNumber}
+
                                 />
 
                             </div>
@@ -152,15 +150,11 @@ export default function FinalInformationStep({
                                             e.target.value.replace(/\D/g, "").slice(0, 12)
                                         )
                                     }
-                                    required
-                                    error={formData.errors.AadharCardNumber}
                                 />
-
                             </div>
                         </div>
 
                         <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-6">
-
                             {/* PAN Photo */}
                             <DocumentUploadCard
                                 variant="card"
@@ -171,8 +165,6 @@ export default function FinalInformationStep({
                                 previewUrl={panCardPreview}
                                 onUpload={handlePanCardUpload}
                                 onRemove={removePanCardPhoto}
-                                mandatory={true}
-                                error={formData.errors.PanCardURL}
                             />
                             <DocumentUploadCard
                                 variant="card"
@@ -183,8 +175,7 @@ export default function FinalInformationStep({
                                 previewUrl={gstCertificatePreview}
                                 onUpload={handleGstCertificateUpload}
                                 onRemove={removeGstCertificatePhoto}
-                                mandatory={true}
-                                error={formData.errors.GSTCertificateURL}
+
                             />
                             <DocumentUploadCard
                                 variant="card"
@@ -195,8 +186,6 @@ export default function FinalInformationStep({
                                 previewUrl={aadharCardPreview}
                                 onUpload={handleAadharCardUpload}
                                 onRemove={removeAadharCardPhoto}
-                                mandatory={true}
-                                error={formData.errors.AadharCardURL}
                             />
                         </div>
                     </div>
@@ -252,8 +241,7 @@ export default function FinalInformationStep({
                             previewUrl={aopDocumentPreview}
                             onUpload={handleAopDocumentUpload}
                             onRemove={removeAopDocumentPhoto}
-                            mandatory={true}
-                            error={formData.errors.AOPDocumentURL}
+
                         />
 
                         <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2">
@@ -280,10 +268,7 @@ export default function FinalInformationStep({
                                 error={formData.errors.AOPToDate}
                             />
                         </div>
-
-
                     </div>
-
                 </div>
 
                 <div className="mt-5 flex items-center justify-between gap-4">

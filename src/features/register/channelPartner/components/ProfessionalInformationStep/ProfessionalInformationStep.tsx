@@ -111,10 +111,10 @@ export default function ProfessionalInformationStep({
 
   return (
     <>
-      <div className="mt-8 space-y-8">
+      <div data-lenis-prevent className="mt-8 min-h-0 flex-1 overflow-y-auto pr-2 thin-scroll space-y-8">
         <div>
           <label className="mb-3 block text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Select Designation
+            Select Designation <span className="text-red-500">*</span>
           </label>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
             {DESIGNATIONS.map((designation) => {
@@ -151,7 +151,7 @@ export default function ProfessionalInformationStep({
         </div>
         <div>
           <label className="mb-3 block text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Speciality
+            Speciality <span className="text-red-500">*</span>
           </label>
           <div className="flex flex-wrap gap-3">
             {SPECIALITIES.map((speciality) => {
@@ -228,9 +228,6 @@ export default function ProfessionalInformationStep({
             />
 
           </div>
-          {/* State */}
-
-
 
           <div className="mt-5">
             {/* District */}

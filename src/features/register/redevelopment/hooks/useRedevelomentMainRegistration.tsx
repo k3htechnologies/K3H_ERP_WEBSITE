@@ -287,7 +287,6 @@ export const useRedevelomentMainRegistration = () => {
         IsPlotUnderLitigationStay: formState.IsPlotUnderLitigationStay,
         ConstructionType: formState.ConstructionType,
         Remarks: formState.Remarks,
-        // PhotoUrl: formState.PhotoUrl,
         Photo: formState.Photo,
         IsConveyanceDeed: formState.IsConveyanceDeed
       });
