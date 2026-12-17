@@ -1,21 +1,17 @@
 import { useState } from "react";
-import type { RedevelopmentMainRequest } from "../api/redevelopmentRegister.request";
-import { Role } from "@/shared/constants";
-import { RedevelopmentMainRegisterService } from "../service/redevelopment.register.service";
+import type { RedevelopmentMainRequest } from "@/features/register/redevelopment/api/redevelopmentRegister.request";
+import { RedevelopmentMainRegisterService } from "@/features/register/redevelopment/service/redevelopment.register.service";
 import { createFormData } from "@/shared/utils/createFormData";
 import { useNavigate } from "react-router-dom";
 import useToast from "@/app/provider/ToastProvider/ToastProvider";
 
 const initialState: RedevelopmentMainRequest = {
-  // Basic Info
   UniqueKey: "",
   Name: "",
   MobileNumberCountryCode: "",
   MobileNumber: "",
   ProjectRedevelopmentId: 0,
   Uniquekey: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
-
-  // Building Information
   BuildingName: "",
   BuildingAddress: "",
   CountryMasterId: 0,
@@ -23,8 +19,6 @@ const initialState: RedevelopmentMainRequest = {
   DistrictMasterId: 0,
   CityMasterId: 0,
   PinCode: "",
-
-  // Plot Information
   PlotNumberCtsnumberSurveyNumberSubdivisionNumber: "",
   WardNumberZone: "",
   TotalPlotAreaSqM: "",
@@ -34,39 +28,26 @@ const initialState: RedevelopmentMainRequest = {
   TotalNumberExistingFlatsUnits: 0,
   IdentificationLocation: "",
   LatitudeLongitude: "",
-
-  // Contact Information
   ContactPersonName: "",
   ContactPersonMobile: "",
   ContactPersonEmail: "",
   PercentageMemberInFavor: 0,
-
-  // Land and Plot Characteristics
   TypeOfLandTenure: "",
   PlotShape: "",
   Frontage: "",
   PlotDepth: 0,
   RoadWidth: "",
-
-  // Building Structure
   NumberOfExistingBuildingsWings: 0,
   NumberOfFloorsPerWing: 0,
   TotalBuildUpArea: 0,
   TotalCarpetArea: 0,
   TotalCommonArea: 0,
-
-  // Construction
   ConstructionType: "",
-
-  // Checkboxes
   IsLiftAvailable: false,
   IsFireSafetyProvisionPresent: false,
   IsPlotUnderLitigationStay: false,
   IsConveyanceDeed: false,
-
-  // Remarks and Photos
   Remarks: "",
-  // PhotoUrl: null,
   Photo: null
 };
 
@@ -300,7 +281,7 @@ export const useRedevelomentMainRegistration = () => {
             ? response.SuccessMessage[0]
             : "User Registered Successfully",
         );
-        navigate(`/login?role=${Role.REDEVELOPMENT_MAIN}`);
+        navigate(`/login`);
       }
     } catch (error) {
       showError("Some error occured");

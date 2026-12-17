@@ -1,12 +1,12 @@
-import RegistrationBasicInfoStep from "../../shared/components/RegistrationBasicInfoStep/RegistrationBasicInfoStep";
-import { useRedevelopmentLand, type CurrentStep } from "../hooks/useRedevelopmentLand";
+import RegistrationBasicInfoStep from "@/features/register/shared/components/RegistrationBasicInfoStep/RegistrationBasicInfoStep";
+import { useRedevelopmentLand, type CurrentStep } from "@/features/register/redevelopmentLand/hooks/useRedevelopmentLand";
 import { ToastContainer } from "@/shared/components/Toast";
-import ProgressBar from "../../shared/components/ProgressBar/ProgressBar";
+import ProgressBar from "@/features/register/shared/components/ProgressBar/ProgressBar";
 import { useToast } from "@/app/provider/ToastProvider/ToastProvider";
 import { Role } from "@/shared/constants";
-import PropertyDetailsFirstStep from "../components/PropertyDetailsFirstStep/PropertyDetailsFirstStep";
-import PlotAndContactInformationSecondStep from "../components/PlotAndContactInformationSecondStep/PlotAndContactInformationSecondStep";
-import LandAndPlotCharacteristicsThirdStep from "../components/LandAndPlotCharacteristicsThirdStep/LandAndPlotCharacteristicsThirdStep";
+import PropertyDetailsFirstStep from "@/features/register/redevelopmentLand/components/PropertyDetailsFirstStep/PropertyDetailsFirstStep";
+import PlotAndContactInformationSecondStep from "@/features/register/redevelopmentLand/components/PlotAndContactInformationSecondStep/PlotAndContactInformationSecondStep";
+import LandAndPlotCharacteristicsThirdStep from "@/features/register/redevelopmentLand/components/LandAndPlotCharacteristicsThirdStep/LandAndPlotCharacteristicsThirdStep";
 
 type StepHeading = {
     heading: string;
@@ -110,18 +110,18 @@ const RedevelopmentLandPage = () => {
                             {step.current === "PROFESSIONAL" && (
                                 <PlotAndContactInformationSecondStep
                                     formData={form}
-                                    continueWithBusinessInformation={
+                                    continueWithProfessionalInformation={
                                         continueWithProfessionalInformation
                                     }
-                                    backFromBusinessInformation={backFromProfessionalInformation}
+                                    backFromProfessionalInformation={backFromProfessionalInformation}
                                 />
                             )}
 
                             {step.current === "FINAL" && (
                                 <LandAndPlotCharacteristicsThirdStep
                                     formData={form}
-                                    continueWithBusinessInformation={register}
-                                    backFromBusinessInformation={backFromFinalInformation}
+                                    continueWithFinalInformation={register}
+                                    backFromFinalInformation={backFromFinalInformation}
                                 />
                             )}
                         </div>

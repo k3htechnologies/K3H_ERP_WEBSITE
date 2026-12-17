@@ -2,9 +2,9 @@ import { SinglePageSelection } from "@/shared/components/DropDown/SinglePageSele
 import type { RedevelopmentMainRequest } from "../../api/redevelopmentRegister.request";
 import { Input } from "@/shared/components/Forms/Input";
 import DocumentUploadCard from "@/features/register/shared/components/DocumentUploadCard/DocumentUploadCard";
-import { useEffect, useState } from "react";
 import { Button } from "@/shared/components/Forms/Button";
 import { useCountryStateCityDistrictVillageData } from "@/app/provider/CountryStateCityDistrictVillageProvider/CountryStateCityDistrictVillageProvider";
+import { usePreview } from "@/features/register/shared/hooks/usePreview";
 
 interface PropertyDetailsFirstStepProps {
   formData: {
@@ -25,7 +25,11 @@ export default function PropertyDetailsFirstStep({
   backFromBusinessInformation,
 }: PropertyDetailsFirstStepProps) {
   const buildingPhoto = formData.values.Photo;
-  const [photoPreview, setPhotoPreview] = useState<string>("");
+
+  const { Photo } = formData.values;
+  const photoPreview = usePreview(Photo);
+
+  // const [photoPreview, setPhotoPreview] = useState<string>("");
 
   const {
     isLoading: isLocationLoading,
@@ -67,24 +71,6 @@ export default function PropertyDetailsFirstStep({
         value: c.id,
       }))
       : [];
-
-  useEffect(() => {
-    if (!buildingPhoto) {
-      setPhotoPreview("");
-      return;
-    }
-    const objectUrl = URL.createObjectURL(buildingPhoto);
-    setPhotoPreview(objectUrl);
-    return () => URL.revokeObjectURL(objectUrl);
-  }, [buildingPhoto]);
-
-  const handlePhotoUpload = (file: File) => {
-    formData.handleFieldChange("Photo", file);
-  };
-
-  const removePhoto = () => {
-    formData.handleFieldChange("Photo", null);
-  };
 
   return (
     <div className="mt-8 flex min-h-0 flex-1 flex-col">
@@ -200,10 +186,7 @@ export default function PropertyDetailsFirstStep({
             required
             error={formData.errors.PinCode}
           />
-
         </div>
-
-
 
         {/* Building Photograph */}
         <div className="mt-5">
@@ -215,8 +198,8 @@ export default function PropertyDetailsFirstStep({
             accept="image/*"
             file={buildingPhoto}
             previewUrl={photoPreview}
-            onUpload={handlePhotoUpload}
-            onRemove={removePhoto}
+            onUpload={(file: File) => { formData.handleFieldChange("Photo", file); }}
+            onRemove={() => { formData.handleFieldChange("Photo", null) }}
             mandatory={true}
             error={formData.errors.Photo}
           />
@@ -234,7 +217,6 @@ export default function PropertyDetailsFirstStep({
             }
             required
             error={formData.errors.BuildingAddress}
-
           />
         </div>
       </div>
@@ -256,7 +238,6 @@ export default function PropertyDetailsFirstStep({
           Continue
         </Button>
       </div>
-
     </div>
   );
 }

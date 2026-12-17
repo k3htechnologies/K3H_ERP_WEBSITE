@@ -1,9 +1,9 @@
 import DocumentUploadCard from "@/features/register/shared/components/DocumentUploadCard/DocumentUploadCard";
-import type { vendorRegisterRequest } from "../../api/vendorRegister.request";
+import type { vendorRegisterRequest } from "@/features/register/vendor/api/vendorRegister.request";
 import { SinglePageSelection } from "@/shared/components/DropDown/SinglePageSelection";
 import { Button } from "@/shared/components/Forms/Button";
 import { Input } from "@/shared/components/Forms/Input";
-import { useEffect, useState } from "react";
+import { usePreview } from "@/features/register/shared/hooks/usePreview";
 import { useCountryStateCityDistrictVillageData } from "@/app/provider/CountryStateCityDistrictVillageProvider/CountryStateCityDistrictVillageProvider";
 
 interface VendorRegisterSecondStepProps {
@@ -15,41 +15,22 @@ interface VendorRegisterSecondStepProps {
             value: vendorRegisterRequest[K],
         ) => void;
     };
-    continueWithBusinessInformation: () => void;
-    backFromBusinessInformation: () => void;
+    continueWithProfessionalInformation: () => void;
+    backFromProfessionalInformation: () => void;
 }
 
 
 export default function VendorRegisterSecondStep({
     formData,
-    continueWithBusinessInformation,
-    backFromBusinessInformation,
+    continueWithProfessionalInformation,
+    backFromProfessionalInformation
 }: VendorRegisterSecondStepProps) {
 
     const { PanCardURL, GSTCertificateURL, AadharCardURL } = formData.values;
-    const usePreview = (file: File | null) => {
-        const [url, setUrl] = useState("");
-        useEffect(() => {
-            if (!file) { setUrl(""); return; }
-            const objectUrl = URL.createObjectURL(file);
-            setUrl(objectUrl);
-            return () => URL.revokeObjectURL(objectUrl);
-        }, [file]);
-        return url;
-    };
-    const panCardPhoto = PanCardURL;
-    const gstCertificatePhoto = GSTCertificateURL;
-    const aadharCardPhoto = AadharCardURL;
+
     const panCardPreview = usePreview(PanCardURL);
     const gstCertificatePreview = usePreview(GSTCertificateURL);
     const aadharCardPreview = usePreview(AadharCardURL);
-
-    const handlePanCardUpload = (file: File) => formData.handleFieldChange("PanCardURL", file);
-    const removePanCardPhoto = () => formData.handleFieldChange("PanCardURL", null);
-    const handleGstCertificateUpload = (file: File) => formData.handleFieldChange("GSTCertificateURL", file);
-    const removeGstCertificatePhoto = () => formData.handleFieldChange("GSTCertificateURL", null);
-    const handleAadharCardUpload = (file: File) => formData.handleFieldChange("AadharCardURL", file);
-    const removeAadharCardPhoto = () => formData.handleFieldChange("AadharCardURL", null);
 
     const {
         isLoading: isLocationLoading,
@@ -57,7 +38,6 @@ export default function VendorRegisterSecondStep({
         statesByCountryId,
         districtsByStateId,
         citiesByDistrictId,
-        villagesByCityId,
     } = useCountryStateCityDistrictVillageData();
 
     const selectedCountryId = formData.values.CountryMasterId
@@ -99,14 +79,6 @@ export default function VendorRegisterSecondStep({
             ? (citiesByDistrictId[selectedDistrictId] || []).map((c) => ({
                 label: c.name,
                 value: c.id,
-            }))
-            : [];
-
-    const villageOptions =
-        selectedCityId != null
-            ? (villagesByCityId[selectedCityId] || []).map((v) => ({
-                label: v.name,
-                value: v.id,
             }))
             : [];
 
@@ -196,20 +168,6 @@ export default function VendorRegisterSecondStep({
                             required={true}
                             error={formData.errors.CityMasterId}
                         />
-
-                        {/* Village */}
-                        <SinglePageSelection
-                            label="Village"
-                            placeholder="Select Village"
-                            options={villageOptions}
-                            value={formData.values.VillageMasterId ? Number(formData.values.VillageMasterId) : ""}
-                            disabled={isLocationLoading || !selectedCityId}
-                            onChange={(val) => {
-                                formData.handleFieldChange("VillageMasterId", val ? String(val) : "");
-                            }}
-                            required={true}
-                            error={formData.errors.VillageMasterId}
-                        />
                     </div>
 
                     <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-6">
@@ -254,7 +212,6 @@ export default function VendorRegisterSecondStep({
                                     e.target.value.replace(/\D/g, "").slice(0, 12)
                                 )
                             }
-                            required
                             error={formData.errors.AadharCardNumber}
                         />
 
@@ -269,10 +226,10 @@ export default function VendorRegisterSecondStep({
                             label="PAN Card"
                             subLabel="Upload PAN Card"
                             accept="image/*"
-                            file={panCardPhoto}
+                            file={PanCardURL}
                             previewUrl={panCardPreview}
-                            onUpload={handlePanCardUpload}
-                            onRemove={removePanCardPhoto}
+                            onUpload={(file: File) => formData.handleFieldChange("PanCardURL", file)}
+                            onRemove={() => formData.handleFieldChange("PanCardURL", null)}
                             mandatory={true}
                             error={formData.errors.PanCardURL}
                         />
@@ -282,10 +239,10 @@ export default function VendorRegisterSecondStep({
                             label="GST Certificate"
                             subLabel="Upload GST Certificate"
                             accept="image/*"
-                            file={gstCertificatePhoto}
+                            file={GSTCertificateURL}
                             previewUrl={gstCertificatePreview}
-                            onUpload={handleGstCertificateUpload}
-                            onRemove={removeGstCertificatePhoto}
+                            onUpload={(file: File) => formData.handleFieldChange("GSTCertificateURL", file)}
+                            onRemove={() => formData.handleFieldChange("GSTCertificateURL", null)}
                             mandatory={true}
                             error={formData.errors.GSTCertificateURL}
                         />
@@ -296,11 +253,10 @@ export default function VendorRegisterSecondStep({
                             label="Aadhar Card"
                             subLabel="Upload Aadhar Card "
                             accept="image/*"
-                            file={aadharCardPhoto}
+                            file={AadharCardURL}
                             previewUrl={aadharCardPreview}
-                            onUpload={handleAadharCardUpload}
-                            onRemove={removeAadharCardPhoto}
-                            mandatory={true}
+                            onUpload={(file: File) => formData.handleFieldChange("AadharCardURL", file)}
+                            onRemove={() => formData.handleFieldChange("AadharCardURL", null)}
                             error={formData.errors.AadharCardURL}
                         />
                     </div>
@@ -310,13 +266,13 @@ export default function VendorRegisterSecondStep({
                         <Button
                             variant="outline"
                             className="h-11 w-full sm:w-33.75"
-                            onClick={backFromBusinessInformation}
+                            onClick={backFromProfessionalInformation}
                         >
                             Previous
                         </Button>
                         <Button
                             className="h-11 w-full sm:w-41.25"
-                            onClick={continueWithBusinessInformation}
+                            onClick={continueWithProfessionalInformation}
                         >
                             Continue
                         </Button>

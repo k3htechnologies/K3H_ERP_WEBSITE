@@ -1,7 +1,6 @@
 import { useState } from "react";
-import type { vendorRegisterRequest } from "../api/vendorRegister.request";
-import { Role } from "@/shared/constants";
-import { VendorRegistrationService } from "../service/vendorRegistration.service";
+import type { vendorRegisterRequest } from "@/features/register/vendor/api/vendorRegister.request";
+import { VendorRegistrationService } from "@/features/register/vendor/service/vendorRegistration.service";
 import { createFormData } from "@/shared/utils/createFormData";
 import { useNavigate } from "react-router-dom";
 import useToast from "@/app/provider/ToastProvider/ToastProvider";
@@ -10,8 +9,6 @@ const initialState: vendorRegisterRequest = {
     VendorId: "0",
     UniqueKey: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     Name: "",
-
-    // Step-1
     VendorType: "",
     VendorName: "",
     CompanyName: "",
@@ -20,27 +17,21 @@ const initialState: vendorRegisterRequest = {
     EmailId: "",
     CompanyType: "",
     OwnershipType: "",
-    VendorBusinessType: "",
-
-    // Step-2
+    VendorBusinessType: "Dealer",
     Address: "",
     CountryMasterId: "",
     DistrictMasterId: "",
     StateMasterId: "",
     CityMasterId: "",
     VillageMasterId: "",
-
     PANCardNumber: "",
     PanCardURL: null,
     GSTNumber: "",
     GSTCertificateURL: null,
     AadharCardNumber: "",
     AadharCardURL: null,
-
     AvailableMaterialList: "",
     AvailableContractList: "",
-
-    // MagicLinkUniquekey: null,
     ClientRegistrationId: 0,
 };
 
@@ -87,8 +78,8 @@ export const useVendorRegistrationPage = () => {
         if (!formState.VendorType) {
             validationErrors.VendorType = "Vendor Type Name is required.";
         }
-        if (!formState.VendorName.trim()) {
-            validationErrors.VendorName = "Vendor Name is required.";
+        if (!formState.VendorBusinessType.trim()) {
+            validationErrors.VendorBusinessType = "Vendor Business Type is required.";
         }
         if (!formState.CompanyName.trim()) {
             validationErrors.CompanyName = "Company Name is required.";
@@ -134,7 +125,6 @@ export const useVendorRegistrationPage = () => {
         }
         const pan = formState.PANCardNumber.trim().toUpperCase();
         const gst = formState.GSTNumber.trim().toUpperCase();
-        const aadhaar = formState.AadharCardNumber.replace(/\s/g, "");
 
         if (!pan) {
             validationErrors.PANCardNumber = "Pan card number is required.";
@@ -151,14 +141,6 @@ export const useVendorRegistrationPage = () => {
         }
         if (!formState.GSTCertificateURL) {
             validationErrors.GSTCertificateURL = "GST Certificate Photo is required.";
-        }
-        // if (!aadhaar) {
-        //     validationErrors.AadharCardNumber = "Aadhaar Card number is required.";
-        // } else if (!/^\d{12}$/.test(aadhaar)) {
-        //     validationErrors.AadharCardNumber = "Enter a valid 12 digit Aadhaar number.";
-        // }
-        if (!formState.AadharCardURL) {
-            validationErrors.AadharCardURL = "Aadhaar Card photo is required.";
         }
         return validationErrors;
     };
@@ -234,9 +216,8 @@ export const useVendorRegistrationPage = () => {
             const formData = createFormData({
                 VendorId: formState.VendorId,
                 Uniquekey: formState.UniqueKey,
-                Name: formState.Name,
+                VendorName: formState.Name,
                 VendorType: formState.VendorType,
-                VendorName: formState.VendorName,
                 CompanyName: formState.CompanyName,
                 MobileNumberCountryCode: formState.MobileNumberCountryCode,
                 MobileNumber: formState.MobileNumber,
@@ -270,7 +251,7 @@ export const useVendorRegistrationPage = () => {
                         ? response.SuccessMessage[0]
                         : "User Registered Successfully",
                 );
-                navigate(`/login?role=${Role.CP}`);
+                navigate(`/login`);
             }
         } catch (error) {
             showError("Some error occured");

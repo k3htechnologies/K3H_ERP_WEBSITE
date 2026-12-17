@@ -1,11 +1,6 @@
 import { useState } from "react";
-
-import { RegistrationService } from "../service/registration.service";
-import type {
-  BasicInfoErrors,
-  BasicInfoFieldChange,
-  BasicInfoValues,
-} from "../types/basicInfo.types";
+import { RegistrationService } from "@/features/register/shared/service/registration.service";
+import type { BasicInfoErrors, BasicInfoFieldChange, BasicInfoValues } from "@/features/register/shared/types/basicInfo.types";
 import { useLoading } from "@/app/provider/LoadingProvider/LoadingProvider";
 import useToast from "@/app/provider/ToastProvider/ToastProvider";
 

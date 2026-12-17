@@ -1,7 +1,6 @@
 import { useState } from "react";
-import type { RedevelopmentLandRequest } from "../api/redevelopmentLand.request";
-import { Role } from "@/shared/constants";
-import { RedevelopmentLandService } from "../service/redevelomentLand.service";
+import type { RedevelopmentLandRequest } from "@/features/register/redevelopmentLand/api/redevelopmentLand.request";
+import { RedevelopmentLandService } from "@/features/register/redevelopmentLand/service/redevelomentLand.service";
 import { createFormData } from "@/shared/utils/createFormData";
 import { useNavigate } from "react-router-dom";
 import useToast from "@/app/provider/ToastProvider/ToastProvider";
@@ -15,7 +14,6 @@ const initialState = {
     ProjectLandId: 0,
     Uniquekey: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
     PinCode: "",
-
     PlotNumberCtsnumberSurveyNumberSubdivisionNumber: "",
     WardNumberZone: "",
     TotalPlotAreaSqM: 0,
@@ -24,7 +22,6 @@ const initialState = {
     ContactPersonName: "",
     ContactPersonMobile: "",
     ContactPersonEmail: "",
-
     IsAnyPowerofAttorneyInvolved: false,
     IsFencingBoundaryWallPresent: false,
     PlotShape: "",
@@ -33,26 +30,21 @@ const initialState = {
     RoadWidth: "",
     SoilType: "",
     ExistingGroundCondition: "",
-
     IsLandConvertedToNonAgricultural: false,
     IsAccessRoadAvailable: false,
     IsElectricityConnectionNearby: false,
     IsUnderLitigationOrStayOrder: false,
     Is712Available: false,
-
     FSIPermissible: false,
     WaterSupplyAvailable: "",
     SurroundingLandUse: "",
     TypeOfLandTenureType: "",
     LandOwnershipType: "",
-
     DistanceFromNearestTownKM: 0,
     DistanceFromHighwayKM: 0,
     DistanceFromRailwayStationKM: 0,
     DistanceFromAirportKM: 0,
-
     TotalNumberOfTreesonSite: 0,
-    // PhotoUrl: null,
     Photo: null,
     Remark: "",
     ClientRegistrationId: 0,
@@ -302,7 +294,7 @@ export const useRedevelopmentLand = () => {
                         ? response.SuccessMessage[0]
                         : "User Registered Successfully",
                 );
-                navigate(`/login?role=${Role.REDEVELOPMENT_LAND}`);
+                navigate(`/login`);
             }
         } catch (error) {
             showError("Some error occured");

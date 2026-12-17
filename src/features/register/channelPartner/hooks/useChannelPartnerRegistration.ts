@@ -1,21 +1,16 @@
 import { useState } from "react";
-import type { ChannelPartnerRegistrationRequest } from "../api/register.request";
-import { Role } from "@/shared/constants";
-import { ChannelPartnerRegisterService } from "../service/register.service";
+import type { ChannelPartnerRegistrationRequest } from "@/features/register/channelPartner/api/register.request";
+import { ChannelPartnerRegisterService } from "@/features/register/channelPartner/service/register.service";
 import { createFormData } from "@/shared/utils/createFormData";
 import { toYYYYMMDD } from "@/shared/utils/formatDate";
 import { useNavigate } from "react-router-dom";
 import useToast from "@/app/provider/ToastProvider/ToastProvider";
 
-
 const initialState: ChannelPartnerRegistrationRequest = {
-  // Basic Info
   ChannelPartnerId: "0",
   Uniquekey: "3fa85f64-5717-4562-b3fc-2c963f66afa6",
   Name: "",
   IsTermsAccepted: false,
-
-  // Personal & Company Details
   DateOfBirth: null,
   WebsiteURL: "",
   CompanyName: "",
@@ -23,51 +18,34 @@ const initialState: ChannelPartnerRegistrationRequest = {
   Designation: "",
   Type: "",
   CompanyType: "New Company",
-
-  // Contact Details
   MobileNumberCountryCode: "+91",
   MobileNumber: "",
   AlternativeMobileNumber: null,
   EmailId: "",
-
-  // KYC Details
   AadharCardNumber: "",
   PanNumber: "",
   PanCardURL: null,
   AadharCardURL: null,
-
-  // GST Details
   GSTNumber: "",
   GSTCertificateURL: null,
-
-  // RERA Details
   RERANumber: "",
   IsRERANumber: null,
-
-  // Professional Details
   Speciality: null,
   OfficeAddress: '',
-
-  // Address Master IDs
   CountryMasterId: 0,
   DistrictMasterId: 0,
   StateMasterId: 0,
   CityMasterId: 0,
   VillageMasterId: 0,
-
-  // Project Portfolio
   PrimaryProjectPortfolioId: null,
   SecondaryProjectPortfolioId: null,
-
-  // AOP Details
+  PrimaryProject: null,
+  SecondaryProject: null,
   AOPFromDate: null,
   AOPToDate: null,
   AOPDocumentURL: null,
-
-  // OTP
   OTP: "",
 };
-
 
 type FormErrors = Partial<
   Record<keyof ChannelPartnerRegistrationRequest, string>
@@ -210,7 +188,7 @@ export const useChannelPartnerRegistration = () => {
             ? response.SuccessMessage[0]
             : "User Registered Successfully",
         );
-        navigate(`/login?role=${Role.CP}`);
+        navigate(`/login`);
       }
     } catch {
       showError("Some error occured");

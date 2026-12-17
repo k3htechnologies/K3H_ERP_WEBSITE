@@ -1,7 +1,8 @@
 import { Input } from "@/shared/components/Forms/Input";
-import type { RedevelopmentMainRequest } from "../../api/redevelopmentRegister.request";
-import FilterDropdown from "@/shared/components/FilterDropdown/FilterDropdown";
+import type { RedevelopmentMainRequest } from "@/features/register/redevelopment/api/redevelopmentRegister.request";
 import { Button } from "@/shared/components/Forms/Button";
+import { SinglePageSelection } from "@/shared/components/DropDown/SinglePageSelection";
+import { CONSTRUCTION_TYPE, PLOT_SHAPE, ROAD_WIDTH } from "@/shared/constants/staticData";
 
 interface LandAndPlotThirdStepProps {
     formData: {
@@ -12,45 +13,18 @@ interface LandAndPlotThirdStepProps {
             value: RedevelopmentMainRequest[K],
         ) => void;
     };
-    continueWithBusinessInformation: () => void;
-    backFromBusinessInformation: () => void;
+
+    continueWithPlotInformation: () => void;
+    backFromPlotInformation: () => void;
 }
 
 export default function LandAndPlotThirdStep({
     formData,
-    continueWithBusinessInformation,
-    backFromBusinessInformation }: LandAndPlotThirdStepProps) {
+    continueWithPlotInformation,
+    backFromPlotInformation
+}: LandAndPlotThirdStepProps) {
 
-    const PLOT_SHAPE = [
-        { label: "Rectangular", value: "Rectangular" },
-        { label: "Irregular", value: "Irregular" },
-        { label: "L - Shape", value: "L - Shape" },
-        { label: "Circle", value: "Circle" }
-    ]
-    const ROAD_WIDTH = [
-        { label: "6.10 M", value: "6.10 M" },
-        { label: "9.15 M", value: "9.15 M" },
-        { label: "12.20 M", value: "12.20 M" },
-        { label: "13.40 M", value: "13.40 M" },
-        { label: "18.3 M", value: "18.3 M" },
-        { label: "27.45 M", value: "27.45 M" },
-        { label: "36.6 M", value: "36.6 M" }
-    ]
-
-    const CONSTRUCTION_TYPE = [
-        { label: "RCC", value: "RCC" },
-        { label: "Load - Bearing", value: "Load - Bearing" }
-    ]
-
-    const TYPE_OF_LAND_TENURE = [
-        "Forehold",
-        "Leasehold",
-        "Collector",
-        "MHADA",
-        "SRA",
-        "BMC",
-        "Builder"
-    ]
+    const TYPE_OF_LAND_TENURE = ["Leasehold", "Freehold", "Collectors Land", "MHADA", "SRA", "BMC", "Builder"]
 
     const BUILDING_STRUCTURE_VALUE_NEW: {
         key: keyof RedevelopmentMainRequest;
@@ -95,54 +69,32 @@ export default function LandAndPlotThirdStep({
                 </div>
 
                 <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6" >
-                    <FilterDropdown
-                        label="Plot Shape"
-                        name="plotShape"
-                        placeholder="Select Plot Shape"
-                        theme="light"
-                        selectedOption={{
-                            label: formData.values.PlotShape || 'Select Plot Shape',
-                            value: formData.values.PlotShape ?? "",
-                        }}
-                        options={PLOT_SHAPE}
-                        onChange={(opt) =>
-                            formData.handleFieldChange("PlotShape", opt.value)
-                        }
-                        mandatory={true}
-                        error={formData.errors.PlotShape}
-                    />
 
-                    {/* <SinglePageSelection
+                    <SinglePageSelection
                         label="Plot Shape"
                         placeholder="Select plot type"
                         options={PLOT_SHAPE.map((opt) => ({
                             label: opt.name,
                             value: opt.id,
                         }))}
-                        value={formData.values.FirmsType}
-                        onChange={(e) => formData.handleFieldChange("FirmsType", String(e))}
-                        error={formData.errors.FirmsType}
-                    /> */}
+                        value={formData.values.PlotShape}
+                        onChange={(e) => formData.handleFieldChange("PlotShape", String(e))}
+                        error={formData.errors.PlotShape}
+                    />
 
-                    <FilterDropdown
+                    <SinglePageSelection
                         label="Road Width"
-                        name="roadWidth"
-                        placeholder="Select Road Width"
-                        theme="light"
-                        selectedOption={{
-                            label: formData.values.RoadWidth || 'Select Road Width',
-                            value: formData.values.RoadWidth ?? "",
-                        }}
-                        options={ROAD_WIDTH}
-                        onChange={(opt) =>
-                            formData.handleFieldChange("RoadWidth", opt.value)
-                        }
-                        mandatory={true}
+                        placeholder="Select road width type"
+                        options={ROAD_WIDTH.map((opt) => ({
+                            label: opt.name,
+                            value: opt.id,
+                        }))}
+                        value={formData.values.RoadWidth}
+                        onChange={(e) => formData.handleFieldChange("RoadWidth", String(e))}
                         error={formData.errors.RoadWidth}
                     />
                 </div>
 
-                {/* hereee */}
                 <div className="mt-4">
                     <Input
                         label="Depth Of Plot"
@@ -220,24 +172,18 @@ export default function LandAndPlotThirdStep({
                         error={formData.errors.TotalCommonArea}
                     />
 
-                    <FilterDropdown
+                    <SinglePageSelection
                         label="Construction Type"
-                        name="constructionType"
-                        placeholder="Select Construction Type"
-                        theme="light"
-                        selectedOption={{
-                            label: formData.values.ConstructionType || 'Select Construction Type',
-                            value: formData.values.ConstructionType,
-                        }}
-                        options={CONSTRUCTION_TYPE}
-                        onChange={(opt) =>
-                            formData.handleFieldChange("ConstructionType", opt.value)
-                        }
-                        mandatory={true}
+                        placeholder="Select construction type"
+                        options={CONSTRUCTION_TYPE.map((opt) => ({
+                            label: opt.name,
+                            value: opt.id,
+                        }))}
+                        value={formData.values.ConstructionType}
+                        onChange={(e) => formData.handleFieldChange("ConstructionType", String(e))}
                         error={formData.errors.ConstructionType}
                     />
                 </div>
-
 
                 <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-100/80 p-4">
                     <div className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -300,29 +246,24 @@ export default function LandAndPlotThirdStep({
                         required
                         error={formData.errors.Remarks}
                     />
-
                 </div>
-
-
-
 
                 <div className="md:col-span-2 mt-10 flex flex-col gap-4 sm:flex-row sm:justify-between">
                     <Button
                         variant="outline"
                         className="h-11 w-full sm:w-33.75"
-                        onClick={backFromBusinessInformation}
+                        onClick={backFromPlotInformation}
                     >
                         Previous
                     </Button>
                     <Button
                         className="h-11 w-full sm:w-41.25"
-                        onClick={continueWithBusinessInformation}
+                        onClick={continueWithPlotInformation}
                     >
                         Save
                     </Button>
                 </div>
             </div >
-
         </div >
     )
 }

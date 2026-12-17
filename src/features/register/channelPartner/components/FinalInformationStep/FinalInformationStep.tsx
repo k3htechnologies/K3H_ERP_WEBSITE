@@ -1,8 +1,8 @@
 import { Input } from "@/shared/components/Forms/Input";
 import { DatePickerInput } from "@/shared/components/Forms/DatePickerInput";
-import type { ChannelPartnerRegistrationRequest } from "../../api/register.request";
+import type { ChannelPartnerRegistrationRequest } from "@/features/register/channelPartner/api/register.request";
 import DocumentUploadCard from "@/features/register/shared/components/DocumentUploadCard/DocumentUploadCard";
-import { useEffect, useState } from "react";
+import { usePreview } from "@/features/register/shared/hooks/usePreview";
 import { Button } from "@/shared/components/Forms/Button";
 import AsyncDropdown, {
     type DropdownOption,
@@ -20,21 +20,17 @@ interface FinalInformationStepProps {
             value: ChannelPartnerRegistrationRequest[K],
         ) => void;
     };
-    goToProfessionalInformation: () => void;
+    goToFinalInformation: () => void;
     submitRegistration: () => void;
     isSubmitting: boolean;
 }
 
-
 export default function FinalInformationStep({
     formData,
-    goToProfessionalInformation,
+    goToFinalInformation,
     submitRegistration,
     isSubmitting,
 }: FinalInformationStepProps) {
-
-    const [primaryProject, setPrimaryProject] = useState<DropdownOption | null>(null);
-    const [secondaryProject, setSecondaryProject] = useState<DropdownOption[]>([]);
 
     const loadProjects = async ({
         page,
@@ -63,39 +59,12 @@ export default function FinalInformationStep({
         };
     };
 
+
     const { PanCardURL, GSTCertificateURL, AadharCardURL, AOPDocumentURL } = formData.values;
-    const usePreview = (file: File | null) => {
-
-        const [url, setUrl] = useState("");
-
-        useEffect(() => {
-            if (!file) { setUrl(""); return; }
-            const objectUrl = URL.createObjectURL(file);
-            setUrl(objectUrl);
-            return () => URL.revokeObjectURL(objectUrl);
-        }, [file]);
-        return url;
-
-    };
-
-    const panCardPhoto = PanCardURL;
-    const gstCertificatePhoto = GSTCertificateURL;
-    const aadharCardPhoto = AadharCardURL;
-    const aopDocumentPhoto = AOPDocumentURL;
     const panCardPreview = usePreview(PanCardURL);
     const gstCertificatePreview = usePreview(GSTCertificateURL);
     const aadharCardPreview = usePreview(AadharCardURL);
     const aopDocumentPreview = usePreview(AOPDocumentURL);
-
-    const handlePanCardUpload = (file: File) => formData.handleFieldChange("PanCardURL", file);
-    const removePanCardPhoto = () => formData.handleFieldChange("PanCardURL", null);
-    const handleGstCertificateUpload = (file: File) => formData.handleFieldChange("GSTCertificateURL", file);
-    const removeGstCertificatePhoto = () => formData.handleFieldChange("GSTCertificateURL", null);
-    const handleAadharCardUpload = (file: File) => formData.handleFieldChange("AadharCardURL", file);
-    const removeAadharCardPhoto = () => formData.handleFieldChange("AadharCardURL", null);
-    const handleAopDocumentUpload = (file: File) => formData.handleFieldChange("AOPDocumentURL", file);
-    const removeAopDocumentPhoto = () => formData.handleFieldChange("AOPDocumentURL", null);
-
 
     return (
         <>
@@ -117,7 +86,6 @@ export default function FinalInformationStep({
                                         e.target.value.toUpperCase().slice(0, 10)
                                     )
                                 }
-
                             />
 
                             <div className="mt-5">
@@ -132,11 +100,8 @@ export default function FinalInformationStep({
                                             e.target.value.toUpperCase().slice(0, 15)
                                         )
                                     }
-
                                 />
-
                             </div>
-
 
                             <div className="mt-5">
                                 <Input
@@ -155,26 +120,25 @@ export default function FinalInformationStep({
                         </div>
 
                         <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-6">
-                            {/* PAN Photo */}
                             <DocumentUploadCard
                                 variant="card"
                                 label="PAN Card"
                                 subLabel="Upload PAN Card"
                                 accept="image/*"
-                                file={panCardPhoto}
+                                file={PanCardURL}
                                 previewUrl={panCardPreview}
-                                onUpload={handlePanCardUpload}
-                                onRemove={removePanCardPhoto}
+                                onUpload={(file: File) => formData.handleFieldChange("PanCardURL", file)}
+                                onRemove={() => formData.handleFieldChange("PanCardURL", null)}
                             />
                             <DocumentUploadCard
                                 variant="card"
                                 label="GST Certificate"
                                 subLabel="Upload GST Certificate"
                                 accept="image/*"
-                                file={gstCertificatePhoto}
+                                file={GSTCertificateURL}
                                 previewUrl={gstCertificatePreview}
-                                onUpload={handleGstCertificateUpload}
-                                onRemove={removeGstCertificatePhoto}
+                                onUpload={(file: File) => formData.handleFieldChange("GSTCertificateURL", file)}
+                                onRemove={() => formData.handleFieldChange("GSTCertificateURL", null)}
 
                             />
                             <DocumentUploadCard
@@ -182,10 +146,10 @@ export default function FinalInformationStep({
                                 label="Aadhar Card"
                                 subLabel="Upload Aadhar Card "
                                 accept="image/*"
-                                file={aadharCardPhoto}
+                                file={AadharCardURL}
                                 previewUrl={aadharCardPreview}
-                                onUpload={handleAadharCardUpload}
-                                onRemove={removeAadharCardPhoto}
+                                onUpload={(file: File) => formData.handleFieldChange("AadharCardURL", file)}
+                                onRemove={() => formData.handleFieldChange("AadharCardURL", null)}
                             />
                         </div>
                     </div>
@@ -200,13 +164,10 @@ export default function FinalInformationStep({
                                 label="Primary Project Portfolio"
                                 placeholder="Select primary project"
                                 loadOptions={loadProjects}
-                                value={primaryProject}
+                                value={formData.values.PrimaryProject}
                                 onChange={(option) => {
-                                    setPrimaryProject(option);
-                                    formData.handleFieldChange(
-                                        "PrimaryProjectPortfolioId",
-                                        Number(option.id)
-                                    );
+                                    formData.handleFieldChange("PrimaryProjectPortfolioId", Number(option.id));
+                                    formData.handleFieldChange("PrimaryProject", option);
                                 }}
                                 error={formData.errors.PrimaryProjectPortfolioId}
                             />
@@ -215,15 +176,16 @@ export default function FinalInformationStep({
                                 label="Secondary Project Portfolio"
                                 placeholder="Select secondary projects"
                                 loadOptions={loadProjects}
-                                value={secondaryProject}
+                                value={formData.values.SecondaryProject ?? []}
                                 onChange={(options) => {
-                                    setSecondaryProject(options);
                                     formData.handleFieldChange(
                                         "SecondaryProjectPortfolioId",
                                         options.length > 0
                                             ? options.map((opt) => opt.id).join(",")
                                             : null
                                     );
+                                    formData.handleFieldChange(
+                                        "SecondaryProject", options);
                                 }}
                                 error={formData.errors.SecondaryProjectPortfolioId}
                             />
@@ -237,10 +199,10 @@ export default function FinalInformationStep({
                             label="Upload AOP Document"
                             subLabel="Select AOP Document"
                             accept="image/*"
-                            file={aopDocumentPhoto}
+                            file={AOPDocumentURL}
                             previewUrl={aopDocumentPreview}
-                            onUpload={handleAopDocumentUpload}
-                            onRemove={removeAopDocumentPhoto}
+                            onUpload={(file: File) => formData.handleFieldChange("AOPDocumentURL", file)}
+                            onRemove={() => formData.handleFieldChange("AOPDocumentURL", null)}
 
                         />
 
@@ -275,7 +237,7 @@ export default function FinalInformationStep({
                     <Button
                         type="button"
                         variant="outline"
-                        onClick={goToProfessionalInformation}
+                        onClick={goToFinalInformation}
                         className="w-44"
                     >
                         Previous
@@ -290,7 +252,6 @@ export default function FinalInformationStep({
                         {isSubmitting ? "Submitting..." : "Submit Registration"}
                     </Button>
                 </div>
-
             </div>
         </>
     )

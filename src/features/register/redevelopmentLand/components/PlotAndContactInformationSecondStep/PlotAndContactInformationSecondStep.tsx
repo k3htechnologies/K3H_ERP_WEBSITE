@@ -1,5 +1,5 @@
 import { Input } from "@/shared/components/Forms/Input";
-import type { RedevelopmentLandRequest } from "../../api/redevelopmentLand.request";
+import type { RedevelopmentLandRequest } from "@/features/register/redevelopmentLand/api/redevelopmentLand.request";
 import { Button } from "@/shared/components/Forms/Button";
 
 interface PlotAndContactInformationSecondStepProps {
@@ -11,15 +11,18 @@ interface PlotAndContactInformationSecondStepProps {
             value: RedevelopmentLandRequest[K],
         ) => void;
     };
-    continueWithBusinessInformation: () => void;
-    backFromBusinessInformation: () => void;
+
+    continueWithProfessionalInformation: () => void;
+    backFromProfessionalInformation: () => void;
 }
 
 
 export default function PlotAndContactInformationSecondStep({
     formData,
-    continueWithBusinessInformation,
-    backFromBusinessInformation }: PlotAndContactInformationSecondStepProps) {
+
+    continueWithProfessionalInformation,
+    backFromProfessionalInformation
+}: PlotAndContactInformationSecondStepProps) {
 
     return (
         <>
@@ -131,13 +134,13 @@ export default function PlotAndContactInformationSecondStep({
                     <Button
                         variant="outline"
                         className="h-11 w-full sm:w-33.75"
-                        onClick={backFromBusinessInformation}
+                        onClick={backFromProfessionalInformation}
                     >
                         Previous
                     </Button>
                     <Button
                         className="h-11 w-full sm:w-41.25"
-                        onClick={continueWithBusinessInformation}
+                        onClick={continueWithProfessionalInformation}
                     >
                         Continue
                     </Button>

@@ -1,5 +1,5 @@
 import { Button } from "@/shared/components/Forms/Button";
-import type { ChannelPartnerRegistrationRequest } from "../../api/register.request";
+import type { ChannelPartnerRegistrationRequest } from "@/features/register/channelPartner/api/register.request";
 import { Input } from "@/shared/components/Forms/Input";
 import { useCountryStateCityDistrictVillageData } from "@/app/provider/CountryStateCityDistrictVillageProvider/CountryStateCityDistrictVillageProvider";
 import { SinglePageSelection } from "@/shared/components/DropDown/SinglePageSelection";
@@ -13,7 +13,7 @@ interface ProfessionalInformationStepProps {
       value: ChannelPartnerRegistrationRequest[K],
     ) => void;
   };
-  goToBusinessInformation: () => void;
+  goToProfessionalInformation: () => void;
   continueWithProfessionalInformation: () => void;
 }
 
@@ -54,7 +54,7 @@ const SPECIALITIES = [
 
 export default function ProfessionalInformationStep({
   formData,
-  goToBusinessInformation,
+  goToProfessionalInformation,
   continueWithProfessionalInformation,
 }: ProfessionalInformationStepProps) {
 
@@ -204,12 +204,9 @@ export default function ProfessionalInformationStep({
               required={true}
               error={formData.errors.CountryMasterId}
             />
-
           </div>
 
-
           <div className="mt-5">
-            {/* State */}
             <SinglePageSelection
               label="State"
               placeholder="Select State"
@@ -230,7 +227,6 @@ export default function ProfessionalInformationStep({
           </div>
 
           <div className="mt-5">
-            {/* District */}
             <SinglePageSelection
               label="District"
               placeholder="Select District"
@@ -249,7 +245,6 @@ export default function ProfessionalInformationStep({
           </div>
 
           <div className="mt-5">
-            {/* City */}
             <SinglePageSelection
               label="City / Taluka"
               placeholder="Select City"
@@ -268,7 +263,6 @@ export default function ProfessionalInformationStep({
 
 
           <div className="mt-5">
-            {/* Village */}
             <SinglePageSelection
               label="Village"
               placeholder="Select Village"
@@ -297,13 +291,13 @@ export default function ProfessionalInformationStep({
         </div>
 
         <hr />
-
       </div>
+
       <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-between">
         <Button
           variant="outline"
           className="h-11 w-full sm:w-33.75"
-          onClick={goToBusinessInformation}
+          onClick={goToProfessionalInformation}
         >
           Previous
         </Button>

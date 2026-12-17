@@ -1,6 +1,4 @@
 import { Headset, ShieldCheck, Zap } from "lucide-react";
-
-
 import { Button } from "@/shared/components/Forms/Button";
 import OtpInput from "@/shared/components/OtpInput/OtpInput";
 import {
@@ -67,7 +65,6 @@ export default function RegistrationBasicInfoStep({
               required
               error={errors.MobileNumber}
               onMobileChange={(value) => {
-console.log(value)
                 handleFieldChange("MobileNumber", value)
               }
               }

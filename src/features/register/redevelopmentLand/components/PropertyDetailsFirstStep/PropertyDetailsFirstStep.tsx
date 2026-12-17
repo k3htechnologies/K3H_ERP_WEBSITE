@@ -1,5 +1,5 @@
 import { SinglePageSelection } from "@/shared/components/DropDown/SinglePageSelection";
-import type { RedevelopmentLandRequest } from "../../api/redevelopmentLand.request";
+import type { RedevelopmentLandRequest } from "@/features/register/redevelopmentLand/api/redevelopmentLand.request";
 import { Input } from "@/shared/components/Forms/Input";
 import DocumentUploadCard from "@/features/register/shared/components/DocumentUploadCard/DocumentUploadCard";
 import { useEffect, useState } from "react";

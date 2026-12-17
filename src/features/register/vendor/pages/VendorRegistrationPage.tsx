@@ -1,12 +1,12 @@
 import useToast from "@/app/provider/ToastProvider/ToastProvider";
 import { ToastContainer } from "@/shared/components/Toast";
-import { useVendorRegistrationPage, type CurrentStep } from "../hooks/useVendorRegistrationPage";
-import ProgressBar from "../../shared/components/ProgressBar/ProgressBar";
+import { useVendorRegistrationPage, type CurrentStep } from "@/features/register/vendor/hooks/useVendorRegistrationPage";
+import ProgressBar from "@/features/register/shared/components/ProgressBar/ProgressBar";
 import { Role } from "@/shared/constants";
-import VendorRegisterFirstStep from "../components/vendorRegisterFirstStep/VendorRegisterFirstStep";
-import VendorRegisterSecondStep from "../components/vendorRegisterSecondStep/VendorRegisterSecondStep";
-import VendorRegisterThirdStep from "../components/vendorRegistrationThirdStep/VendorRegisterThirdStep";
-import RegistrationBasicInfoStep from "../../shared/components/RegistrationBasicInfoStep/RegistrationBasicInfoStep";
+import VendorRegisterFirstStep from "@/features/register/vendor/components/vendorRegisterFirstStep/VendorRegisterFirstStep";
+import VendorRegisterSecondStep from "@/features/register/vendor/components/vendorRegisterSecondStep/VendorRegisterSecondStep";
+import VendorRegisterThirdStep from "@/features/register/vendor/components/vendorRegistrationThirdStep/VendorRegisterThirdStep";
+import RegistrationBasicInfoStep from "@/features/register/shared/components/RegistrationBasicInfoStep/RegistrationBasicInfoStep";
 
 type StepHeading = {
   heading: string;
@@ -111,10 +111,10 @@ const VendorRegistrationPage = () => {
               {step.current === "PROFESSIONAL" && (
                 <VendorRegisterSecondStep
                   formData={form}
-                  continueWithBusinessInformation={
+                  continueWithProfessionalInformation={
                     continueWithProfessionalInformation
                   }
-                  backFromBusinessInformation={backFromProfessionalInformation}
+                  backFromProfessionalInformation={backFromProfessionalInformation}
                 />
               )}
               {step.current === "FINAL" && (

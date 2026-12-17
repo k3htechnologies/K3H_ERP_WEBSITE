@@ -1,15 +1,9 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { Search, Plus, Trash2 } from "lucide-react";
-import type { vendorRegisterRequest } from "../../api/vendorRegister.request";
+import type { vendorRegisterRequest } from "@/features/register/vendor/api/vendorRegister.request";
 import { Button } from "@/shared/components/Forms/Button";
-import { VendorMaterialService } from "@/shared/static/VendorMaterialList/VendorMaterial.service";
-import { VendorContractService } from "@/shared/static/VendorContractList/VendorContract.service";
-
-interface ItemOption {
-    id: string;
-    name: string;
-    category: string;
-}
+import { useFetchVendorMaterials } from "@/features/register/vendor/hooks/useFetchMaterial";
+import { useFetchVendorContracts } from "@/features/register/vendor/hooks/useFetchContract";
 
 interface VendorRegisterThirdStepProps {
     formData: {
@@ -35,78 +29,17 @@ export default function VendorRegisterThirdStep({
     const [searchQuery, setSearchQuery] = useState("");
     const [agreedToTerms, setAgreedToTerms] = useState(false);
 
-    // Material options fetched from API
-    const [materialOptions, setMaterialOptions] = useState<ItemOption[]>([]);
-    const [isLoadingMaterials, setIsLoadingMaterials] = useState(false);
-    const [materialError, setMaterialError] = useState<string | null>(null);
+    const {
+        data: materialOptions,
+        loading: isLoadingMaterials,
+        error: materialError,
+    } = useFetchVendorMaterials();
 
-    // Contract options fetched from API
-    const [contractOptions, setContractOptions] = useState<ItemOption[]>([]);
-    const [isLoadingContracts, setIsLoadingContracts] = useState(false);
-    const [contractError, setContractError] = useState<string | null>(null);
-
-    useEffect(() => {
-        let isMounted = true;
-
-        const fetchMaterials = async () => {
-            try {
-                setIsLoadingMaterials(true);
-                setMaterialError(null);
-                const response = await VendorMaterialService.apiCallPullVendorMaterial();
-                if (!isMounted) return;
-
-                const mappedOptions: ItemOption[] = (response.Data ?? []).map((item) => ({
-                    id: String(item.SubMaterialMasterId),
-                    name: item.SubMaterialName,
-                    category: item.MaterialName,
-                }));
-                setMaterialOptions(mappedOptions);
-            } catch {
-                if (!isMounted) return;
-                setMaterialError("Failed to load material options.");
-            } finally {
-                if (isMounted) {
-                    setIsLoadingMaterials(false);
-                }
-            }
-        };
-
-        const fetchContracts = async () => {
-            try {
-                setIsLoadingContracts(true);
-                setContractError(null);
-                const response = await VendorContractService.apiCallPullVendorContract({
-                    pageNumber: 1,
-                    pageSize: 100,
-                    levelType: "L1",
-                });
-                if (!isMounted) return;
-
-                const mappedOptions: ItemOption[] = (response.Data ?? [])
-                    .filter((item) => item.IsActive && !item.IsDeleted)
-                    .map((item) => ({
-                        id: String(item.SpecificationMasterId),
-                        name: item.CategoryName,
-                        category: "",
-                    }));
-                setContractOptions(mappedOptions);
-            } catch {
-                if (!isMounted) return;
-                setContractError("Failed to load contract options.");
-            } finally {
-                if (isMounted) {
-                    setIsLoadingContracts(false);
-                }
-            }
-        };
-
-        fetchMaterials();
-        fetchContracts();
-
-        return () => {
-            isMounted = false;
-        };
-    }, []);
+    const {
+        data: contractOptions,
+        loading: isLoadingContracts,
+        error: contractError,
+    } = useFetchVendorContracts();
 
     // Selected IDs state 
     const [selectedMaterials, setSelectedMaterials] = useState<string[]>(() =>
@@ -123,7 +56,7 @@ export default function VendorRegisterThirdStep({
     const currentList = activeTab === "Material" ? materialOptions : contractOptions;
     const currentSelectedIds = activeTab === "Material" ? selectedMaterials : selectedContracts;
     const isCurrentLoading = activeTab === "Material" ? isLoadingMaterials : isLoadingContracts;
-    const currentError = activeTab === "Material" ? materialError : contractError;
+    const currentError = activeTab === "Material" ? materialError?.message : contractError?.message;
 
     // Search filter
     const filteredList = useMemo(() => {

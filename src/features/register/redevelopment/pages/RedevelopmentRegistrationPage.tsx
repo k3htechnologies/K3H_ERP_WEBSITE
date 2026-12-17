@@ -1,13 +1,12 @@
-import RegistrationBasicInfoStep from "../../shared/components/RegistrationBasicInfoStep/RegistrationBasicInfoStep";
-import { useRedevelomentMainRegistration, type CurrentStep } from "../hooks/useRedevelomentMainRegistration";
+import RegistrationBasicInfoStep from "@/features/register/shared/components/RegistrationBasicInfoStep/RegistrationBasicInfoStep";
+import { useRedevelomentMainRegistration, type CurrentStep } from "@/features/register/redevelopment/hooks/useRedevelomentMainRegistration";
 import { ToastContainer } from "@/shared/components/Toast";
-import ProgressBar from "../../shared/components/ProgressBar/ProgressBar";
+import ProgressBar from "@/features/register/shared/components/ProgressBar/ProgressBar";
 import { useToast } from "@/app/provider/ToastProvider/ToastProvider";
 import { Role } from "@/shared/constants";
-import PropertyDetailsFirstStep from "../components/PropertyDetailsFirstStep/PropertyDetailsFirstStep";
-import PlotContactSecondStep from "../components/PlotContactSecondStep/PlotContactSecondStep";
-import LandAndPlotThirdStep from "../components/LandAndPlotThirdStep/LandAndPlotThirdStep";
-// import BuildingStructureFourthStep from "../components/BuildingStructureFourthStep/BuildingStructureFourthStep";
+import PropertyDetailsFirstStep from "@/features/register/redevelopment/components/PropertyDetailsFirstStep/PropertyDetailsFirstStep";
+import PlotContactSecondStep from "@/features/register/redevelopment/components/PlotContactSecondStep/PlotContactSecondStep";
+import LandAndPlotThirdStep from "@/features/register/redevelopment/components/LandAndPlotThirdStep/LandAndPlotThirdStep";
 
 type StepHeading = {
   heading: string;
@@ -89,6 +88,7 @@ const RedevelopmentRegistrationPage = () => {
               <ProgressBar currentStep={step.currentStepCount} totalSteps={4} />
 
               {/* Step-1 */}
+
               {step.current === "BASIC" && (
                 <RegistrationBasicInfoStep
                   values={form.values}
@@ -100,6 +100,7 @@ const RedevelopmentRegistrationPage = () => {
               )}
 
               {/* Step-2 */}
+
               {step.current === "BUSINESS" && (
                 <PropertyDetailsFirstStep
                   formData={form}
@@ -111,33 +112,27 @@ const RedevelopmentRegistrationPage = () => {
               )}
 
               {/* Step-3 */}
+
               {step.current === "PROFESSIONAL" && (
                 <PlotContactSecondStep
                   formData={form}
-                  continueWithBusinessInformation={
+                  continueWithProfessionalInformation={
                     continueWithProfessionalInformation
                   }
-                  backFromBusinessInformation={backFromProfessionalInformation}
+                  backFromProfessionalInformation={backFromProfessionalInformation}
                 />
               )}
 
               {/* Step - 4 */}
+
               {step.current === "PLOT" && (
                 <LandAndPlotThirdStep
                   formData={form}
-                  continueWithBusinessInformation={register}
-                  backFromBusinessInformation={backFromPlotInformation}
+                  continueWithPlotInformation={register}
+                  backFromPlotInformation={backFromPlotInformation}
                 />
               )}
 
-              {/* Step-5
-              {step.current === "REMARK" && (
-                <BuildingStructureFourthStep
-                  formData={form}
-                  continueWithBusinessInformation={register}
-                  backFromBusinessInformation={backFromRemarkInformation}
-                />
-              )} */}
             </div>
           </div>
         </div>

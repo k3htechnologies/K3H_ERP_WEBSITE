@@ -1,20 +1,16 @@
-import RegistrationBasicInfoStep from "../../shared/components/RegistrationBasicInfoStep/RegistrationBasicInfoStep";
-import {
-  useChannelPartnerRegistration,
-  type CurrentStep,
-} from "../hooks/useChannelPartnerRegistration";
+import RegistrationBasicInfoStep from "@/features/register/shared/components/RegistrationBasicInfoStep/RegistrationBasicInfoStep";
+import { useChannelPartnerRegistration, type CurrentStep } from "@/features/register/channelPartner/hooks/useChannelPartnerRegistration";
 import { ToastContainer } from "@/shared/components/Toast";
-import BusinessInformationStep from "../components/BusinessInformationStep/BusinessInformationStep";
-import ProgressBar from "../../shared/components/ProgressBar/ProgressBar";
-import ProfessionalInformationStep from "../components/ProfessionalInformationStep/ProfessionalInformationStep";
-import FinalInformationStep from "../components/FinalInformationStep/FinalInformationStep";
+import BusinessInformationStep from "@/features/register/channelPartner/components/BusinessInformationStep/BusinessInformationStep";
+import ProgressBar from "@/features/register/shared/components/ProgressBar/ProgressBar";
+import ProfessionalInformationStep from "@/features/register/channelPartner/components/ProfessionalInformationStep/ProfessionalInformationStep";
+import FinalInformationStep from "@/features/register/channelPartner/components/FinalInformationStep/FinalInformationStep";
 import { Role } from "@/shared/constants";
 import useToast from "@/app/provider/ToastProvider/ToastProvider";
 
 type StepHeading = {
   heading: string;
   subHeading: string;
-
 };
 
 const STEP_HEADINGS: Record<CurrentStep, StepHeading> = {
@@ -111,7 +107,7 @@ const ChannelPartnerRegistrationPage = () => {
               {step.current === "PROFESSIONAL" && (
                 <ProfessionalInformationStep
                   formData={form}
-                  goToBusinessInformation={backFromProfessionalInformation}
+                  goToProfessionalInformation={backFromProfessionalInformation}
                   continueWithProfessionalInformation={
                     continueWithProfessionalInformation
                   }
@@ -120,7 +116,7 @@ const ChannelPartnerRegistrationPage = () => {
               {step.current === "FINAL" && (
                 <FinalInformationStep
                   formData={form}
-                  goToProfessionalInformation={backFromFinalInformation}
+                  goToFinalInformation={backFromFinalInformation}
                   submitRegistration={register}
                   isSubmitting={isSubmitting}
                 />

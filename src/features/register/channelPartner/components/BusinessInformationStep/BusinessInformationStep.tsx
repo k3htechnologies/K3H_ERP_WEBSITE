@@ -1,11 +1,10 @@
-import type { ChannelPartnerRegistrationRequest } from "../../api/register.request";
+import type { ChannelPartnerRegistrationRequest } from "@/features/register/channelPartner/api/register.request";
 import { Input } from "@/shared/components/Forms/Input";
 import { Checkbox } from "@/shared/components/Forms/Checkbox";
 import { DatePickerInput } from "@/shared/components/Forms/DatePickerInput";
 import { Button } from "@/shared/components/Forms/Button";
 import { SinglePageSelection } from "@/shared/components/DropDown/SinglePageSelection";
 import { FIRMS_TYPE_OPTIONS, TYPE_OPTIONS } from "@/shared/constants/staticData";
-
 
 interface BusinessInformationStepProps {
   formData: {
@@ -25,7 +24,6 @@ export default function BusinessInformationStep({
   continueWithBusinessInformation,
   backFromBusinessInformation,
 }: BusinessInformationStepProps) {
-
 
   return (
     <div data-lenis-prevent className="mt-8 min-h-0 flex-1 overflow-y-auto pr-2 thin-scroll">
@@ -187,12 +185,7 @@ export default function BusinessInformationStep({
             Continue
           </Button>
         </div>
-
       </div>
-
-
-
-
     </div>
   );
 }

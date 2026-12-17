@@ -1,7 +1,8 @@
 import InputField from "@/shared/components/InputField/InputField";
-import type { RedevelopmentMainRequest } from "../../api/redevelopmentRegister.request";
-import FilterDropdown from "@/shared/components/FilterDropdown/FilterDropdown";
+import type { RedevelopmentMainRequest } from "@/features/register/redevelopment/api/redevelopmentRegister.request";
 import { Button } from "@/shared/components/Forms/Button";
+import { SinglePageSelection } from "@/shared/components/DropDown/SinglePageSelection";
+import { CONSTRUCTION_TYPE } from "@/shared/constants/staticData";
 
 interface BuildingStructureFourthStepProps {
     formData: {
@@ -22,10 +23,9 @@ const BUILDING_STRUCTURE_VALUES: {
 }[] =
     [
         { key: "IsLiftAvailable", label: "Lift Available?" },
-        { key: "IsFireSafetyProvisionspresent", label: "Fire Safety Provisions Present?" },
-        { key: "IsPlotUnderLitigationStayOrders", label: "Plot Under Litigation / Stay Orders?" },
+        { key: "IsFireSafetyProvisionPresent", label: "Fire Safety Provisions Present?" },
+        { key: "IsPlotUnderLitigationStay", label: "Plot Under Litigation / Stay Orders?" },
         { key: "IsConveyanceDeed", label: "Conveyance Deed?" },
-
     ]
 
 export default function BuildingStructureFourthStep({
@@ -34,37 +34,32 @@ export default function BuildingStructureFourthStep({
     backFromBusinessInformation }
     : BuildingStructureFourthStepProps) {
 
-    const CONSTRUCTION_TYPE = [
-        { label: "RCC", value: "RCC" },
-        { label: "Load - Bearing", value: "Load - Bearing" }
-    ]
-
     return (
         <>
             <div data-lenis-prevent className="mt-8 min-h-0 flex-1 overflow-y-auto pr-2 thin-scroll space-y-8">
                 <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
                     <InputField
                         label="Number of Existing Building / Wings"
-                        name="NumberOfExistingBuildings"
+                        name="NumberOfExistingBuildingsWings"
                         placeholder="Enter Number of Existing Building / Wings"
-                        value={String(formData.values.NumberOfExistingBuildings)}
+                        value={String(formData.values.NumberOfExistingBuildingsWings)}
                         onChange={(e) =>
-                            formData.handleFieldChange("NumberOfExistingBuildings", Number(e.target.value))
+                            formData.handleFieldChange("NumberOfExistingBuildingsWings", Number(e.target.value))
                         }
                         mandatory={true}
-                        error={formData.errors.NumberOfExistingBuildings}
+                        error={formData.errors.NumberOfExistingBuildingsWings}
 
                     />
                     <InputField
                         label="Number Of Floor Per Wings"
                         name="numberOfFloorPerWing"
                         placeholder="Enter Number Of Floor Per Wing"
-                        value={String(formData.values.NumberOfFloorPerWings)}
+                        value={String(formData.values.NumberOfFloorsPerWing)}
                         onChange={(e) =>
-                            formData.handleFieldChange("NumberOfFloorPerWings", Number(e.target.value))
+                            formData.handleFieldChange("NumberOfFloorsPerWing", Number(e.target.value))
                         }
                         mandatory={true}
-                        error={formData.errors.NumberOfFloorPerWings}
+                        error={formData.errors.NumberOfFloorsPerWing}
                     />
                     <InputField
                         label="Total Build-Up Area (Sq.Ft)"
@@ -92,27 +87,22 @@ export default function BuildingStructureFourthStep({
                         label="Total Common Area (Sq.Ft)"
                         name="totalCommonArea"
                         placeholder="Enter Total Common Area (Sq.Ft)"
-                        value={String(formData.values.TotalCommanArea)}
+                        value={String(formData.values.TotalCommonArea)}
                         onChange={(e) =>
-                            formData.handleFieldChange("TotalCommanArea", Number(e.target.value))
+                            formData.handleFieldChange("TotalCommonArea", Number(e.target.value))
                         }
                         mandatory={true}
-                        error={formData.errors.TotalCommanArea}
+                        error={formData.errors.TotalCommonArea}
                     />
-                    <FilterDropdown
-                        label="Construction Type"
-                        name="constructionType"
-                        placeholder="Select Construction Type"
-                        theme="light"
-                        selectedOption={{
-                            label: formData.values.ConstructionType || 'Select Construction Type',
-                            value: formData.values.ConstructionType,
-                        }}
-                        options={CONSTRUCTION_TYPE}
-                        onChange={(opt) =>
-                            formData.handleFieldChange("ConstructionType", opt.value)
-                        }
-                        mandatory={true}
+                    <SinglePageSelection
+                        label="Road Width"
+                        placeholder="Select road width type"
+                        options={CONSTRUCTION_TYPE.map((opt) => ({
+                            label: opt.name,
+                            value: opt.id,
+                        }))}
+                        value={formData.values.ConstructionType}
+                        onChange={(e) => formData.handleFieldChange("ConstructionType", String(e))}
                         error={formData.errors.ConstructionType}
                     />
 
@@ -164,7 +154,6 @@ export default function BuildingStructureFourthStep({
                                 );
                             })}
                         </div>
-
                     </div>
 
                     <InputField

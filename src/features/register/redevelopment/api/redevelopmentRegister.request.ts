@@ -1,6 +1,4 @@
 export interface RedevelopmentMainRequest {
-    // Basic Info   
-
     UniqueKey: string;
     Name: string;
     MobileNumberCountryCode: string;
@@ -28,10 +26,10 @@ export interface RedevelopmentMainRequest {
     ContactPersonEmail: string | null;
     PercentageMemberInFavor: number | 0;
     TypeOfLandTenure: string | null;
-    PlotShape: string | null;
+    PlotShape: string | '';
     Frontage: string | null;
     PlotDepth: number | 0;
-    RoadWidth: string | null;
+    RoadWidth: string | '';
     NumberOfExistingBuildingsWings: number | 0;
     NumberOfFloorsPerWing: number | 0;
     TotalBuildUpArea: number | 0;
@@ -41,8 +39,7 @@ export interface RedevelopmentMainRequest {
     IsFireSafetyProvisionPresent: boolean;
     IsPlotUnderLitigationStay: boolean;
     ConstructionType: string;
-    Remarks: string | null;
-    // PhotoUrl: File | null;
+    Remarks: string | '';
     Photo: File | null;
     IsConveyanceDeed: boolean;
 }

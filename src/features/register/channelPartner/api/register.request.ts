@@ -1,8 +1,8 @@
+import type { DropdownOption } from "@/shared/components/AsyncDropdown/AsyncDropdown";
+
 export interface ChannelPartnerRegistrationRequest {
   Name: string;
   IsTermsAccepted?: boolean;
-
-  // New Updated Fields:-
   ChannelPartnerId: string | null;
   Uniquekey: string;
   DateOfBirth: string | null;
@@ -33,6 +33,8 @@ export interface ChannelPartnerRegistrationRequest {
   VillageMasterId?: number | 0;
   PrimaryProjectPortfolioId: number | null;
   SecondaryProjectPortfolioId: string | null;
+  PrimaryProject: DropdownOption | null;
+  SecondaryProject: DropdownOption[] | null;
   AOPFromDate: string | null;
   AOPToDate: string | null;
   AOPDocumentURL: File | null;

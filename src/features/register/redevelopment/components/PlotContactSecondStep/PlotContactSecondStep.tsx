@@ -11,14 +11,18 @@ interface PlotContactSecondStepProps {
             value: RedevelopmentMainRequest[K],
         ) => void;
     };
-    continueWithBusinessInformation: () => void;
-    backFromBusinessInformation: () => void;
+    continueWithProfessionalInformation: () => void;
+    backFromProfessionalInformation: () => void;
+
+
 }
 
 export default function PlotContactSecondStep({
     formData,
-    continueWithBusinessInformation,
-    backFromBusinessInformation }
+    continueWithProfessionalInformation,
+    backFromProfessionalInformation
+
+}
     : PlotContactSecondStepProps) {
 
     const EXISTING_BUIDLING_TYPES = [
@@ -211,13 +215,14 @@ export default function PlotContactSecondStep({
                         <Button
                             variant="outline"
                             className="h-11 w-full sm:w-33.75"
-                            onClick={backFromBusinessInformation}
+                            // onClick={backFromBusinessInformation}
+                            onClick={backFromProfessionalInformation}
                         >
                             Previous
                         </Button>
                         <Button
                             className="h-11 w-full sm:w-41.25"
-                            onClick={continueWithBusinessInformation}
+                            onClick={continueWithProfessionalInformation}
                         >
                             Continue
                         </Button>
