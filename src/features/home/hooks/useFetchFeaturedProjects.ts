@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-
 import { apiClient } from '@/app/http/api-client';
 import { useLoading } from '@/app/provider/LoadingProvider/LoadingProvider';
 import { HomeApi } from '@/features/home/api/home.api';

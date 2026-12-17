@@ -306,6 +306,26 @@ const LoginPage = () => {
                             Register
                             <ArrowRight size={18} />
                           </button>
+                        ) : activePortal.id === 'redevelopment' ? (
+                          <div className="inline-flex flex-col gap-4">
+                            <button
+                              type="button"
+                              onClick={() => navigate('/register/redevelopment-main')}
+                              className="inline-flex h-14 items-center justify-center gap-2 bg-primary px-8 text-sm font-semibold uppercase tracking-[0.18em] text-white text-montserrat cursor-pointer"
+                            >
+                              Redevelopment
+                              <ArrowRight size={18} />
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => navigate('/register/redevelopment-land')}
+                              className="inline-flex h-14 items-center justify-center gap-2 border border-primary bg-white px-8 text-sm font-semibold uppercase tracking-[0.18em] text-primary text-montserrat cursor-pointer transition-colors hover:bg-primary/5"
+                            >
+                              Land
+                              <ArrowRight size={18} />
+                            </button>
+                          </div>
                         ) : (
                           <button
                             disabled

@@ -62,4 +62,15 @@ export const PORTALS: Portal[] = [
       : `${PROD_LOGIN_BASE_ROUTE}?role=ARCHITECT`,
     active: false,
   },
+  {
+    id: 'redevelopment',
+    title: 'Rebuild Login',
+    subtitle: 'Rebuild Hub',
+    description: 'Track rebuilds, submissions and proposals documents.',
+    authType: 'redirect',
+    redirectUrl: isDevelopment()
+      ? `${DEV_LOGIN_BASE_ROUTE}?role=ARCHITECT`
+      : `${PROD_LOGIN_BASE_ROUTE}?role=ARCHITECT`,
+    active: false,
+  },
 ];
