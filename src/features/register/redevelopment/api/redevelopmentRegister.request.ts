@@ -42,4 +42,21 @@ export interface RedevelopmentMainRequest {
     Remarks: string | '';
     Photo: File | null;
     IsConveyanceDeed: boolean;
+
+    // NewFields:-
+    CategoryType: string | '';
+    Amount: number | 0;
+    PurchaseStartDate: string | null;
+    PurchaseEndDate: string | null;
+    EndAmount: number | 0;
+    TenderPhoto: File | null;
+
+    // 
+    NumberOfResidentialUnits: number | 0;
+    NumberOfCommercialUnits: number | 0;
+    TotalNumberOfUnits: number | 0;
+    AreaUtilizedByResidentialUnits: number | 0;
+    AreaUtilizedByCommercialUnits: number | 0;
+    AreaUtilizedByUnits: number | 0;
+
 }

@@ -91,19 +91,7 @@ export default function PropertyDetailsFirstStep({
               error={formData.errors.BuildingName}
             />
 
-            <div className="mt-4">
-              <Input
-                label="Plot / CTS / Survey / Subdivision Number"
-                name="subdivisionNumber"
-                placeholder="Enter Plot Number"
-                value={formData.values.PlotNumberCtsnumberSurveyNumberSubdivisionNumber ?? ""}
-                onChange={(e) =>
-                  formData.handleFieldChange("PlotNumberCtsnumberSurveyNumberSubdivisionNumber", e.target.value)
-                }
-                required
-                error={formData.errors.PlotNumberCtsnumberSurveyNumberSubdivisionNumber}
-              />
-            </div>
+
           </div>
 
           {/* Country */}
@@ -188,6 +176,34 @@ export default function PropertyDetailsFirstStep({
           />
         </div>
 
+        <div className="mt-4">
+          <Input
+            label="Ward Number / Zone"
+            name="wardNumber"
+            placeholder="Enter Ward Number / Zone"
+            value={formData.values.WardNumberZone ?? ""}
+            onChange={(e) =>
+              formData.handleFieldChange("WardNumberZone", e.target.value)
+            }
+            error={formData.errors.WardNumberZone}
+          />
+
+        </div>
+
+        <div className="mt-4">
+          <Input
+            label="Plot / CTS / Survey / Subdivision Number"
+            name="subdivisionNumber"
+            placeholder="Enter Plot Number"
+            value={formData.values.PlotNumberCtsnumberSurveyNumberSubdivisionNumber ?? ""}
+            onChange={(e) =>
+              formData.handleFieldChange("PlotNumberCtsnumberSurveyNumberSubdivisionNumber", e.target.value)
+            }
+            required
+            error={formData.errors.PlotNumberCtsnumberSurveyNumberSubdivisionNumber}
+          />
+        </div>
+
         {/* Building Photograph */}
         <div className="mt-5">
           <DocumentUploadCard
@@ -218,6 +234,31 @@ export default function PropertyDetailsFirstStep({
             required
             error={formData.errors.BuildingAddress}
           />
+        </div>
+
+        <div className="mt-5">
+          <Input
+            label="Identification And Location "
+            name="identificationLocation"
+            placeholder="Enter Identification Location"
+            value={formData.values.IdentificationLocation ?? ""}
+            onChange={(e) => formData.handleFieldChange("IdentificationLocation", e.target.value)}
+            required
+            error={formData.errors.IdentificationLocation}
+          />
+        </div>
+
+        <div className="mt-5">
+          <Input
+            label="Latitude & Longitude (For GIS Mapping)"
+            name="latituteLongitude"
+            placeholder="Enter Latitude & Longitude"
+            value={formData.values.LatitudeLongitude ?? ""}
+            onChange={(e) => formData.handleFieldChange("LatitudeLongitude", e.target.value)}
+            error={formData.errors.LatitudeLongitude}
+            maxLength={50}
+          />
+
         </div>
       </div>
 

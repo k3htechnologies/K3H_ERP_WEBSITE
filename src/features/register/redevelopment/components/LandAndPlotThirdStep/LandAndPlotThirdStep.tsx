@@ -3,6 +3,7 @@ import type { RedevelopmentMainRequest } from "@/features/register/redevelopment
 import { Button } from "@/shared/components/Forms/Button";
 import { SinglePageSelection } from "@/shared/components/DropDown/SinglePageSelection";
 import { CONSTRUCTION_TYPE, PLOT_SHAPE, ROAD_WIDTH } from "@/shared/constants/staticData";
+import AsyncDropdown from "@/shared/components/AsyncDropdown/AsyncDropdown";
 
 interface LandAndPlotThirdStepProps {
     formData: {
@@ -41,8 +42,9 @@ export default function LandAndPlotThirdStep({
     return (
         <div data-lenis-prevent className="mt-8 min-h-0 flex-1 overflow-y-auto pr-2 thin-scroll space-y-8">
             <div>
+
                 <label className="mb-3 block text-xs font-semibold  tracking-wider text-slate-500">
-                    Type Of Land Tenure
+                    Type Of Land Tenure <span className="text-red-500">*</span>
                 </label>
 
                 <div className="flex flex-wrap gap-3">
@@ -67,8 +69,30 @@ export default function LandAndPlotThirdStep({
                     })}
 
                 </div>
+                {formData.errors.TypeOfLandTenure && (
+                    <p className="mt-2 text-sm text-red-500">
+                        {formData.errors.TypeOfLandTenure}
+                    </p>
+                )}
+
 
                 <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6" >
+
+                    <div className="mt-4">
+
+                        <SinglePageSelection
+                            label="Road Width"
+                            placeholder="Select road width type"
+                            options={ROAD_WIDTH.map((opt) => ({
+                                label: opt.name,
+                                value: opt.id,
+                            }))}
+                            value={formData.values.RoadWidth}
+                            onChange={(e) => formData.handleFieldChange("RoadWidth", String(e))}
+                            error={formData.errors.RoadWidth}
+                        />
+
+                    </div>
 
                     <SinglePageSelection
                         label="Plot Shape"
@@ -82,20 +106,6 @@ export default function LandAndPlotThirdStep({
                         error={formData.errors.PlotShape}
                     />
 
-                    <SinglePageSelection
-                        label="Road Width"
-                        placeholder="Select road width type"
-                        options={ROAD_WIDTH.map((opt) => ({
-                            label: opt.name,
-                            value: opt.id,
-                        }))}
-                        value={formData.values.RoadWidth}
-                        onChange={(e) => formData.handleFieldChange("RoadWidth", String(e))}
-                        error={formData.errors.RoadWidth}
-                    />
-                </div>
-
-                <div className="mt-4">
                     <Input
                         label="Depth Of Plot"
                         name="depthOfPlot"
@@ -107,7 +117,10 @@ export default function LandAndPlotThirdStep({
                         required
                         error={formData.errors.PlotDepth}
                     />
+
                 </div>
+
+
 
                 <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6 ">
                     <Input
@@ -183,6 +196,23 @@ export default function LandAndPlotThirdStep({
                         onChange={(e) => formData.handleFieldChange("ConstructionType", String(e))}
                         error={formData.errors.ConstructionType}
                     />
+
+                    <Input
+                        label="Year Of Original Construction"
+                        name="yearOfOriginalConstruction"
+                        placeholder="Enter Year Of Original Construction"
+                        value={formData.values.YearOfOriginalConstruction}
+                        onChange={(e) => {
+                            const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+                            formData.handleFieldChange("YearOfOriginalConstruction", digits);
+                        }}
+                        required
+                        error={formData.errors.YearOfOriginalConstruction}
+                    />
+
+
+
+
                 </div>
 
                 <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-100/80 p-4">
@@ -246,6 +276,15 @@ export default function LandAndPlotThirdStep({
                         required
                         error={formData.errors.Remarks}
                     />
+
+                    {/* <AsyncDropdown
+                        label="Responsible Person"
+                        placeholder="Select responsible position"
+                        // loadOptions={() => { return null }}
+                        value={() => { }}
+                        onChange={() => { }}
+                        mandatory={true}
+                    /> */}
                 </div>
 
                 <div className="md:col-span-2 mt-10 flex flex-col gap-4 sm:flex-row sm:justify-between">

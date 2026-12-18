@@ -48,7 +48,23 @@ const initialState: RedevelopmentMainRequest = {
   IsPlotUnderLitigationStay: false,
   IsConveyanceDeed: false,
   Remarks: "",
-  Photo: null
+  Photo: null,
+
+  // New Fields
+  CategoryType: '',
+  Amount: 0,
+  PurchaseStartDate: null,
+  PurchaseEndDate: null,
+  EndAmount: 0,
+  TenderPhoto: null,
+
+  NumberOfResidentialUnits: 0,
+  NumberOfCommercialUnits: 0,
+  TotalNumberOfUnits: 0,
+  AreaUtilizedByResidentialUnits: 0,
+  AreaUtilizedByCommercialUnits: 0,
+  AreaUtilizedByUnits: 0
+
 };
 
 type FormErrors = Partial<
@@ -78,7 +94,7 @@ export const useRedevelomentMainRegistration = () => {
   //#endregion
 
   //#region STEPS
-  const [currentStep, setCurrentStep] = useState<CurrentStep>("BASIC");
+  const [currentStep, setCurrentStep] = useState<CurrentStep>("PLOT");
   const [currentStepCount, setCurrentStepCount] = useState(1);
   const isFirstStep = currentStep === "BASIC";
   const isLastStep = currentStep === "PLOT";
@@ -119,6 +135,11 @@ export const useRedevelomentMainRegistration = () => {
     if (!formState.BuildingAddress) {
       validationErrors.BuildingAddress = "Building Address is required.";
     }
+
+    if (!formState.IdentificationLocation) {
+      validationErrors.IdentificationLocation = "Identification and Location is required.";
+    }
+
     return validationErrors;
   };
 
@@ -140,9 +161,7 @@ export const useRedevelomentMainRegistration = () => {
     if (!formState.TotalNumberExistingFlatsUnits) {
       validationErrors.TotalNumberExistingFlatsUnits = "Number Of Existing Flats/Units is required.";
     }
-    if (!formState.IdentificationLocation) {
-      validationErrors.IdentificationLocation = "Identification and Location is required.";
-    }
+
     if (!formState.ContactPersonName) {
       validationErrors.ContactPersonName = "Contact Person Name is required.";
     }

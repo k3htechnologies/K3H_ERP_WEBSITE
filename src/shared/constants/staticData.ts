@@ -16,7 +16,7 @@ export const MASTER_DATA = {
     plotShape: ["Rectangular", "Irregular", "L - Shape", "Circle"],
     roadWidth: ["6.10 M", "9.15 M", "12.20 M", "13.40 M", "18.3 M", "27.45 M", "36.6 M"],
     constructionType: ["RCC", "Load - Bearing"],
-
+    category: ["Direct", "Tender"],
     soilType: ["Clay", "Black Cotton", "Sandy", "Rocky"],
     existingGroundConditions: ["Vacant", "Barren", "Vegetation", "Encroachements"],
     waterSupplyAvailable: ["Borewell", "Municipal"],
@@ -46,5 +46,6 @@ export const EXISITING_GROUND_CONDITIONS = toOptions(MASTER_DATA.existingGroundC
 export const WATER_SUPPLY_AVAILABLE = toOptions(MASTER_DATA.waterSupplyAvailable);
 export const SURROUNDING_LAND_USE = toOptions(MASTER_DATA.surroundingLandUse);
 export const LAND_OWNERSHIP_TYPE = toOptions(MASTER_DATA.landOwnerShipType);
+export const CATEGORY = toOptions(MASTER_DATA.category);
 
 
