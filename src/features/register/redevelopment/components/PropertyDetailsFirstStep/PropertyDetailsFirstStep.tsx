@@ -216,8 +216,7 @@ export default function PropertyDetailsFirstStep({
             previewUrl={photoPreview}
             onUpload={(file: File) => { formData.handleFieldChange("Photo", file); }}
             onRemove={() => { formData.handleFieldChange("Photo", null) }}
-            mandatory={true}
-            error={formData.errors.Photo}
+
           />
         </div>
 

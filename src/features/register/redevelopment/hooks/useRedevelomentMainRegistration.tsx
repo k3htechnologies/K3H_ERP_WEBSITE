@@ -55,7 +55,7 @@ const initialState: RedevelopmentMainRequest = {
   Amount: 0,
   PurchaseStartDate: null,
   PurchaseEndDate: null,
-  EndAmount: 0,
+  EmdAmount: 0,
   TenderPhoto: null,
 
   NumberOfResidentialUnits: 0,
@@ -63,7 +63,11 @@ const initialState: RedevelopmentMainRequest = {
   TotalNumberOfUnits: 0,
   AreaUtilizedByResidentialUnits: 0,
   AreaUtilizedByCommercialUnits: 0,
-  AreaUtilizedByUnits: 0
+  AreaUtilizedByUnits: 0,
+  EmployeeId: null,
+  Department: "",
+  Designation: "",
+  PersonalMobileNumber: ""
 
 };
 
@@ -94,7 +98,7 @@ export const useRedevelomentMainRegistration = () => {
   //#endregion
 
   //#region STEPS
-  const [currentStep, setCurrentStep] = useState<CurrentStep>("PLOT");
+  const [currentStep, setCurrentStep] = useState<CurrentStep>("BASIC");
   const [currentStepCount, setCurrentStepCount] = useState(1);
   const isFirstStep = currentStep === "BASIC";
   const isLastStep = currentStep === "PLOT";
@@ -129,9 +133,7 @@ export const useRedevelomentMainRegistration = () => {
     if (!formState.PlotNumberCtsnumberSurveyNumberSubdivisionNumber) {
       validationErrors.PlotNumberCtsnumberSurveyNumberSubdivisionNumber = "Subdivision is required.";
     }
-    if (!formState.Photo) {
-      validationErrors.Photo = "Building Photograph is required.";
-    }
+
     if (!formState.BuildingAddress) {
       validationErrors.BuildingAddress = "Building Address is required.";
     }
@@ -149,17 +151,11 @@ export const useRedevelomentMainRegistration = () => {
     if (!formState.TotalPlotAreaSqM) {
       validationErrors.TotalPlotAreaSqM = "Total Plot Area is required.";
     }
-    if (!formState.YearOfOriginalConstruction) {
-      validationErrors.YearOfOriginalConstruction = "Year Of Construction is required.";
-    }
     if (!formState.ExistingBuildingType) {
       validationErrors.ExistingBuildingType = "Existing Building Type is required.";
     }
     if (!formState.NumberOfExistingFloors) {
       validationErrors.NumberOfExistingFloors = "Number Of Existing Floor is required.";
-    }
-    if (!formState.TotalNumberExistingFlatsUnits) {
-      validationErrors.TotalNumberExistingFlatsUnits = "Number Of Existing Flats/Units is required.";
     }
 
     if (!formState.ContactPersonName) {
@@ -171,44 +167,21 @@ export const useRedevelomentMainRegistration = () => {
     if (!formState.PercentageMemberInFavor) {
       validationErrors.PercentageMemberInFavor = "Percent Member In Favour is required.";
     }
+    console.log('Validation', validationErrors);
     return validationErrors;
   };
 
   const validatePlotStep = (): FormErrors => {
     const validationErrors: FormErrors = {};
-    if (!formState.TypeOfLandTenure) {
-      validationErrors.TypeOfLandTenure = "Type Of Land Tenure is required.";
-    }
-    if (!formState.PlotShape) {
-      validationErrors.PlotShape = "Plot Shape is required.";
-    }
-    if (!formState.PlotDepth) {
-      validationErrors.PlotDepth = "Depth Of Plot is required.";
-    }
+
     if (!formState.RoadWidth) {
       validationErrors.RoadWidth = "Road Width is required.";
     }
-    if (!formState.NumberOfExistingBuildingsWings) {
-      validationErrors.NumberOfExistingBuildingsWings = "Number Of Existing Buildings is required.";
-    }
-    if (!formState.NumberOfFloorsPerWing) {
-      validationErrors.NumberOfFloorsPerWing = "Number Of Floor Per Wings is required.";
-    }
-    if (!formState.TotalBuildUpArea) {
-      validationErrors.TotalBuildUpArea = "Total Build Up Area is required.";
-    }
+
     if (!formState.TotalCarpetArea) {
       validationErrors.TotalCarpetArea = "Total Carpet Area is required.";
     }
-    if (!formState.TotalCommonArea) {
-      validationErrors.TotalCommonArea = "Total Common Area is required.";
-    }
-    if (!formState.ConstructionType) {
-      validationErrors.ConstructionType = "Construction Type is required.";
-    }
-    if (!formState.Remarks?.trim()) {
-      validationErrors.Remarks = "Remark is required.";
-    }
+
     return validationErrors;
   };
 

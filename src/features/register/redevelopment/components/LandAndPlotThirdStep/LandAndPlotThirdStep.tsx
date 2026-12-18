@@ -3,7 +3,9 @@ import type { RedevelopmentMainRequest } from "@/features/register/redevelopment
 import { Button } from "@/shared/components/Forms/Button";
 import { SinglePageSelection } from "@/shared/components/DropDown/SinglePageSelection";
 import { CONSTRUCTION_TYPE, PLOT_SHAPE, ROAD_WIDTH } from "@/shared/constants/staticData";
-import AsyncDropdown from "@/shared/components/AsyncDropdown/AsyncDropdown";
+import AsyncDropdown, { type DropdownOption, type LoadOptionsResult } from "@/shared/components/AsyncDropdown/AsyncDropdown";
+import { RedevelopmentMainRegisterService } from "../../service/redevelopment.register.service";
+import { useState } from "react";
 
 interface LandAndPlotThirdStepProps {
     formData: {
@@ -25,7 +27,35 @@ export default function LandAndPlotThirdStep({
     backFromPlotInformation
 }: LandAndPlotThirdStepProps) {
 
+    // const loadEmployees = async ({
+    //     page,
+    //     pageSize,
+    // }: {
+    //     page: number;
+    //     pageSize: number;
+    // }): Promise<LoadOptionsResult> => {
+    //     const response = await RedevelopmentMainRegisterService.apiCallPullEmployeeRegistration({
+    //         pageNumber: page,
+    //         pageSize,
+    //     });
+    //     if (response && response.Data && response.Data.length) {
+    //         const data: DropdownOption[] = response.Data.map((project) => ({
+    //             id: String(project.EmployeeId),
+    //             label: project.EmployeeName,
+    //         }));
+    //         return {
+    //             data,
+    //             totalRecords: response.TotalNumberOfRecord ?? 0,
+    //         };
+    //     }
+    //     return {
+    //         data: [],
+    //         totalRecords: 0,
+    //     };
+    // };
+
     const TYPE_OF_LAND_TENURE = ["Leasehold", "Freehold", "Collectors Land", "MHADA", "SRA", "BMC", "Builder"]
+    const [selectedEmployee, setSelectedEmployee] = useState<any>(null);
 
     const BUILDING_STRUCTURE_VALUE_NEW: {
         key: keyof RedevelopmentMainRequest;
@@ -44,7 +74,7 @@ export default function LandAndPlotThirdStep({
             <div>
 
                 <label className="mb-3 block text-xs font-semibold  tracking-wider text-slate-500">
-                    Type Of Land Tenure <span className="text-red-500">*</span>
+                    Type Of Land Tenure
                 </label>
 
                 <div className="flex flex-wrap gap-3">
@@ -69,19 +99,13 @@ export default function LandAndPlotThirdStep({
                     })}
 
                 </div>
-                {formData.errors.TypeOfLandTenure && (
-                    <p className="mt-2 text-sm text-red-500">
-                        {formData.errors.TypeOfLandTenure}
-                    </p>
-                )}
-
 
                 <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6" >
 
                     <div className="mt-4">
-
                         <SinglePageSelection
                             label="Road Width"
+                            required
                             placeholder="Select road width type"
                             options={ROAD_WIDTH.map((opt) => ({
                                 label: opt.name,
@@ -94,18 +118,24 @@ export default function LandAndPlotThirdStep({
 
                     </div>
 
-                    <SinglePageSelection
-                        label="Plot Shape"
-                        placeholder="Select plot type"
-                        options={PLOT_SHAPE.map((opt) => ({
-                            label: opt.name,
-                            value: opt.id,
-                        }))}
-                        value={formData.values.PlotShape}
-                        onChange={(e) => formData.handleFieldChange("PlotShape", String(e))}
-                        error={formData.errors.PlotShape}
-                    />
+                    <div className="mt-4">
+                        <SinglePageSelection
+                            label="Plot Shape"
+                            placeholder="Select plot type"
+                            options={PLOT_SHAPE.map((opt) => ({
+                                label: opt.name,
+                                value: opt.id,
+                            }))}
+                            value={formData.values.PlotShape}
+                            onChange={(e) => formData.handleFieldChange("PlotShape", String(e))}
+                            error={formData.errors.PlotShape}
+                        />
 
+                    </div>
+
+                </div>
+
+                <div className="mt-5">
                     <Input
                         label="Depth Of Plot"
                         name="depthOfPlot"
@@ -114,52 +144,11 @@ export default function LandAndPlotThirdStep({
                         onChange={(e) =>
                             formData.handleFieldChange("PlotDepth", Number(e.target.value) || 0)
                         }
-                        required
-                        error={formData.errors.PlotDepth}
-                    />
 
+                    />
                 </div>
 
-
-
-                <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6 ">
-                    <Input
-                        label="Number of Existing Building / Wings"
-                        name="NumberOfExistingBuildings"
-                        placeholder="Enter Number of Existing Building / Wings"
-                        value={formData.values.NumberOfExistingBuildingsWings ? String(formData.values.NumberOfExistingBuildingsWings) : ""}
-                        onChange={(e) =>
-                            formData.handleFieldChange("NumberOfExistingBuildingsWings", Number(e.target.value) || 0)
-                        }
-                        required
-                        error={formData.errors.NumberOfExistingBuildingsWings}
-                        maxLength={2}
-                    />
-
-                    <Input
-                        label="Number Of Floor Per Wings"
-                        name="numberOfFloorPerWing"
-                        placeholder="Enter Number Of Floor Per Wing"
-                        value={formData.values.NumberOfFloorsPerWing ? String(formData.values.NumberOfFloorsPerWing) : ""}
-                        onChange={(e) =>
-                            formData.handleFieldChange("NumberOfFloorsPerWing", Number(e.target.value) || 0)
-                        }
-                        required
-                        error={formData.errors.NumberOfFloorsPerWing}
-                        maxLength={2}
-                    />
-
-                    <Input
-                        label="Total Build-Up Area (Sq.Ft)"
-                        name="totalBuildUpArea"
-                        placeholder="Enter Total Build-Up Area (Sq.Ft)"
-                        value={formData.values.TotalBuildUpArea ? String(formData.values.TotalBuildUpArea) : ""}
-                        onChange={(e) =>
-                            formData.handleFieldChange("TotalBuildUpArea", Number(e.target.value) || 0)
-                        }
-                        required
-                        error={formData.errors.TotalBuildUpArea}
-                    />
+                <div className="mt-4 grid grid-cols-3 gap-x-6 gap-y-6 ">
 
                     <Input
                         label="Total Carpet Area (Sq.Ft)"
@@ -173,6 +162,41 @@ export default function LandAndPlotThirdStep({
                         error={formData.errors.TotalCarpetArea}
                     />
 
+
+                    <Input
+                        label="Number of Existing Building / Wings"
+                        name="NumberOfExistingBuildings"
+                        placeholder="Enter Number of Existing Building / Wings"
+                        value={formData.values.NumberOfExistingBuildingsWings ? String(formData.values.NumberOfExistingBuildingsWings) : ""}
+                        onChange={(e) =>
+                            formData.handleFieldChange("NumberOfExistingBuildingsWings", Number(e.target.value) || 0)
+                        }
+                        maxLength={2}
+                    />
+
+                    <Input
+                        label="Number Of Floor Per Wings"
+                        name="numberOfFloorPerWing"
+                        placeholder="Enter Number Of Floor Per Wing"
+                        value={formData.values.NumberOfFloorsPerWing ? String(formData.values.NumberOfFloorsPerWing) : ""}
+                        onChange={(e) =>
+                            formData.handleFieldChange("NumberOfFloorsPerWing", Number(e.target.value) || 0)
+                        }
+                        maxLength={2}
+                    />
+
+                    <Input
+                        label="Total Build-Up Area (Sq.Ft)"
+                        name="totalBuildUpArea"
+                        placeholder="Enter Total Build-Up Area (Sq.Ft)"
+                        value={formData.values.TotalBuildUpArea ? String(formData.values.TotalBuildUpArea) : ""}
+                        onChange={(e) =>
+                            formData.handleFieldChange("TotalBuildUpArea", Number(e.target.value) || 0)
+                        }
+                    />
+
+
+
                     <Input
                         label="Total Common Area (Sq.Ft)"
                         name="totalCommonArea"
@@ -181,22 +205,25 @@ export default function LandAndPlotThirdStep({
                         onChange={(e) =>
                             formData.handleFieldChange("TotalCommonArea", Number(e.target.value) || 0)
                         }
-                        required
-                        error={formData.errors.TotalCommonArea}
                     />
 
-                    <SinglePageSelection
-                        label="Construction Type"
-                        placeholder="Select construction type"
-                        options={CONSTRUCTION_TYPE.map((opt) => ({
-                            label: opt.name,
-                            value: opt.id,
-                        }))}
-                        value={formData.values.ConstructionType}
-                        onChange={(e) => formData.handleFieldChange("ConstructionType", String(e))}
-                        error={formData.errors.ConstructionType}
-                    />
+                    <div className="mt-5">
+                        <SinglePageSelection
+                            label="Construction Type"
+                            placeholder="Select construction type"
+                            options={CONSTRUCTION_TYPE.map((opt) => ({
+                                label: opt.name,
+                                value: opt.id,
+                            }))}
+                            value={formData.values.ConstructionType}
+                            onChange={(e) => formData.handleFieldChange("ConstructionType", String(e))}
+                            error={formData.errors.ConstructionType}
+                        />
 
+                    </div>
+                </div>
+
+                <div className="mt-5">
                     <Input
                         label="Year Of Original Construction"
                         name="yearOfOriginalConstruction"
@@ -206,14 +233,11 @@ export default function LandAndPlotThirdStep({
                             const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
                             formData.handleFieldChange("YearOfOriginalConstruction", digits);
                         }}
-                        required
-                        error={formData.errors.YearOfOriginalConstruction}
+
                     />
 
-
-
-
                 </div>
+
 
                 <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-100/80 p-4">
                     <div className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -273,18 +297,60 @@ export default function LandAndPlotThirdStep({
                         onChange={(e) =>
                             formData.handleFieldChange("Remarks", e.target.value)
                         }
-                        required
-                        error={formData.errors.Remarks}
-                    />
 
-                    {/* <AsyncDropdown
-                        label="Responsible Person"
-                        placeholder="Select responsible position"
-                        // loadOptions={() => { return null }}
-                        value={() => { }}
-                        onChange={() => { }}
-                        mandatory={true}
-                    /> */}
+                    />
+                    {/* Will be binded properly as soon as the API is received. */}
+                    <div className="mt-4">
+                        {/* <AsyncDropdown
+                            label="Responsible Person"
+                            placeholder="Select responsible person"
+                            // loadOptions={() => {
+                            //     return null;
+                            // }}
+                            value={formData.values.EmployeeId}
+                            onChange={(option) => {
+                                formData.handleFieldChange("EmployeeId", option);
+                                setSelectedEmployee(option);
+                            }}
+                            error={formData.errors.EmployeeId}
+                        /> */}
+                    </div>
+
+
+                    {selectedEmployee && (
+                        <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 rounded-xl border border-[#C5DDF5] bg-[#EFF7FF] p-5">
+
+                            <div>
+                                <p className="text-gray-500 text-sm mb-1">
+                                    Department
+                                </p>
+                                <p className="text-gray-900 font-medium">
+                                    {selectedEmployee.Department || "-"}
+                                </p>
+                            </div>
+
+                            <div>
+                                <p className="text-gray-500 text-sm mb-1">
+                                    Designation
+                                </p>
+                                <p className="text-gray-900 font-medium">
+                                    {selectedEmployee.Designation || "-"}
+                                </p>
+                            </div>
+
+                            <div>
+                                <p className="text-gray-500 text-sm mb-1">
+                                    Personal Mobile Number
+                                </p>
+                                <p className="text-gray-900 font-medium">
+                                    {selectedEmployee.PersonalMobileNumber || "-"}
+                                </p>
+                            </div>
+
+                        </div>
+                    )}
+
+
                 </div>
 
                 <div className="md:col-span-2 mt-10 flex flex-col gap-4 sm:flex-row sm:justify-between">

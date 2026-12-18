@@ -9,5 +9,14 @@ export const RedevelopmentMainRegisterService = {
       formData,
     );
   },
-  
+
+  apiCallPullEmployeeRegistration: async (formData: FormData) => {
+    return apiClient.post(
+      `${RedevelopmernMainRegistrationApi.PULL_EMPLOYEE}`,
+      formData,
+    );
+  },
+
+
+
 };

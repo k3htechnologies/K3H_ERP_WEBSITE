@@ -33,6 +33,14 @@ export default function PlotContactSecondStep({
     const tenderPhoto = formData.values.TenderPhoto;
     const photoPreview = usePreview(tenderPhoto);
 
+    const totalNumberOfUnits =
+        (Number(formData.values.NumberOfResidentialUnits) || 0) +
+        (Number(formData.values.NumberOfCommercialUnits) || 0);
+
+    const totalAreaUtilizedByUnits =
+        (Number(formData.values.AreaUtilizedByResidentialUnits) || 0) +
+        (Number(formData.values.AreaUtilizedByCommercialUnits) || 0);
+
     const EXISTING_BUIDLING_TYPES = [
         "Residential",
         "Commercial",
@@ -101,9 +109,9 @@ export default function PlotContactSecondStep({
                                         label="EMD Amount (₹)"
                                         name="Amount"
                                         placeholder="Enter EMD Amount"
-                                        value={formData.values.Amount}
+                                        value={formData.values.EmdAmount}
                                         onChange={(e) =>
-                                            formData.handleFieldChange("Amount", Number(e.target.value))
+                                            formData.handleFieldChange("EmdAmount", Number(e.target.value))
                                         }
                                         maxLength={50}
                                     />
@@ -181,10 +189,7 @@ export default function PlotContactSecondStep({
                                     }}
                                     maxLength={2}
                                 />
-
                             </div>
-
-
                         </div>
 
                     </div>
@@ -217,15 +222,7 @@ export default function PlotContactSecondStep({
                             label="Total Number Of Units"
                             name="totalNumberOfUnits"
                             readOnly
-                            value={
-                                (Number(formData.values.NumberOfResidentialUnits) || 0) +
-                                    (Number(formData.values.NumberOfCommercialUnits) || 0)
-                                    ? String(
-                                        (Number(formData.values.NumberOfResidentialUnits) || 0) +
-                                        (Number(formData.values.NumberOfCommercialUnits) || 0)
-                                    )
-                                    : ""
-                            }
+                            value={totalNumberOfUnits > 0 ? String(totalNumberOfUnits) : ""}
                         />
                     </div>
 
@@ -258,15 +255,7 @@ export default function PlotContactSecondStep({
                             label="Total Area Utilized By Units"
                             name="totalAreaUtilizedByUnits"
                             readOnly
-                            value={
-                                (Number(formData.values.AreaUtilizedByResidentialUnits) || 0) +
-                                    (Number(formData.values.AreaUtilizedByCommercialUnits) || 0)
-                                    ? String(
-                                        (Number(formData.values.AreaUtilizedByResidentialUnits) || 0) +
-                                        (Number(formData.values.AreaUtilizedByCommercialUnits) || 0)
-                                    )
-                                    : ""
-                            }
+                            value={totalAreaUtilizedByUnits > 0 ? String(totalAreaUtilizedByUnits) : ""}
                         />
                     </div>
 

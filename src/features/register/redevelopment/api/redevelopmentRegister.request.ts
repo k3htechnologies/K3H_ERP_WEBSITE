@@ -1,3 +1,5 @@
+import type { DropdownOption } from "@/shared/components/AsyncDropdown/AsyncDropdown";
+
 export interface RedevelopmentMainRequest {
     UniqueKey: string;
     Name: string;
@@ -48,7 +50,7 @@ export interface RedevelopmentMainRequest {
     Amount: number | 0;
     PurchaseStartDate: string | null;
     PurchaseEndDate: string | null;
-    EndAmount: number | 0;
+    EmdAmount: number | 0;
     TenderPhoto: File | null;
 
     // 
@@ -58,5 +60,10 @@ export interface RedevelopmentMainRequest {
     AreaUtilizedByResidentialUnits: number | 0;
     AreaUtilizedByCommercialUnits: number | 0;
     AreaUtilizedByUnits: number | 0;
+
+    EmployeeId: DropdownOption | null;
+    Department: string | null;
+    Designation: string | null;
+    PersonalMobileNumber: string | null;
 
 }
